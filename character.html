@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>캐릭터 바이블 | 강림: 저승으로 가는 길</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-ko">강림: 저승으로 가는 길</span>
+        <span class="brand-en">CHARACTER BIBLE</span>
+      </a>
+      <nav class="nav-links" style="display:flex;">
+        <a href="index.html#characters">← 전체 캐릭터로 돌아가기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="char-page-hero">
+    <div class="container">
+      <a href="index.html#characters" class="breadcrumb">← 전체 포트폴리오 · 캐릭터 목록</a>
+
+      <div class="char-detail-grid">
+        <!-- Left: Interactive 2D <-> 3D Comparison Studio -->
+        <div class="compare-studio">
+          <div class="stage-pills" id="stagePills" style="display:none;"></div>
+
+          <div class="compare-box" id="compareBox">
+            <span class="compare-tag left">2D 컨셉 원화</span>
+            <span class="compare-tag right">3D 디즈니 렌더</span>
+            <img id="img3d" src="" alt="3D 렌더" />
+            <div class="compare-overlay" id="compareOverlay">
+              <img id="img2d" src="" alt="2D 원화" />
+            </div>
+            <div class="compare-divider" id="compareDivider"></div>
+            <div class="compare-handle" id="compareHandle" aria-hidden="true">⇄</div>
+            <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="2D 원화와 3D 렌더 비교 슬라이더" />
+          </div>
+
+          <div class="compare-presets">
+            <button class="preset-btn" data-preset="100">2D 원화 전체</button>
+            <button class="preset-btn active" data-preset="50">2D ↔ 3D 반반 비교</button>
+            <button class="preset-btn" data-preset="0">3D 렌더 전체</button>
+          </div>
+
+          <div class="stage-note-box" id="stageNoteBox" style="display:none;">
+            <strong id="stageNoteTitle"></strong>
+            <span id="stageNoteText"></span>
+          </div>
+        </div>
+
+        <!-- Right: Full Character Bible -->
+        <div class="bible-panel">
+          <div class="bible-eyebrow" id="charGroup"></div>
+          <h1 class="bible-title" id="charName"></h1>
+          <div class="bible-en" id="charEn"></div>
+          <p class="bible-tagline" id="charTagline"></p>
+          <p class="bible-summary" id="charSummary"></p>
+
+          <div class="profile-chips" id="profileChips"></div>
+
+          <h3 style="margin:0 0 12px; font-size:1.05rem; color:var(--navy);">캐릭터 바이블 핵심 설계</h3>
+          <div class="bible-attrs" id="bibleAttrs"></div>
+
+          <h3 style="margin:0 0 12px; font-size:1.05rem; color:var(--navy);">주요 인물 관계</h3>
+          <div class="rel-links-grid" id="relLinksGrid"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Cast Switcher Rail -->
+      <div class="cast-rail">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h3 style="margin:0; font-size:1.1rem; color:var(--navy);">다른 인물 바이블 바로 보기</h3>
+          <span style="font-size:0.84rem; color:var(--ink-light);">총 9인 · 전원 2D ↔ 3D 슬라이더 지원</span>
+        </div>
+        <div class="cast-rail-grid" id="castRail"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>강림: 저승으로 가는 길 · 캐릭터 바이블</span>
+      <a href="index.html" style="color:#ffffff; font-weight:700;">메인 포트폴리오로 이동 →</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/character.js"></script>
+</body>
+</html>
