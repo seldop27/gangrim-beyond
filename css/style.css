@@ -90,8 +90,10 @@ body {
   color: var(--ink);
   background: var(--bg);
   line-height: 1.65;
+  word-break: keep-all;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100vw;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -375,23 +377,34 @@ button { font-family: inherit; cursor: pointer; }
   backdrop-filter: blur(8px);
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-soft);
   margin-bottom: 18px;
+  max-width: 100%;
+  flex-wrap: wrap;
 }
 .hero-logo-wrap {
+  position: relative;
   display: inline-block;
-  margin-bottom: 14px;
-  padding: 12px 20px 10px;
-  border-radius: 18px;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.94) 0%, rgba(240, 246, 250, 0.86) 65%, rgba(255, 255, 255, 0.0) 100%);
-  max-width: min(440px, 90vw);
+  margin-bottom: 16px;
+  padding: 6px 0;
+  max-width: min(440px, 86vw);
+}
+.hero-logo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -18px -28px;
+  background: radial-gradient(ellipse at center, rgba(235, 245, 255, 0.46) 0%, rgba(190, 224, 232, 0.18) 48%, rgba(7, 17, 43, 0) 74%);
+  pointer-events: none;
+  z-index: 0;
 }
 .hero-logo-wrap img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 6px 18px rgba(0, 28, 100, 0.28));
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.65)) drop-shadow(0 8px 22px rgba(4, 10, 26, 0.72));
 }
 .hero-title-ko {
   margin: 0 0 10px;
@@ -2372,20 +2385,26 @@ button { font-family: inherit; cursor: pointer; }
 
 @media (max-width: 768px) {
   :root { --header-h: 58px; }
+  html, body { max-width: 100vw; overflow-x: clip; }
   body { padding-bottom: 66px; }
-  .container { padding: 0 16px; }
+  .container { padding: 0 16px; max-width: 100vw; }
+  .hero-grid > *, .companion-card > *, .ppt-slide > *, .ppt-body > * { min-width: 0; max-width: 100%; }
+  .hero-star-arc { display: none; }
+  .brand-ko { font-size: 0.9rem; }
+  .brand-en { font-size: 0.58rem; letter-spacing: 0.1em; }
+  .hero-kicker { font-size: 0.66rem; letter-spacing: 0.05em; padding: 5px 11px; }
 
   .nav-links { display: none; }
   .mobile-menu-btn { display: inline-flex; }
-  .mobile-dock { display: grid; }
+  .mobile-dock { display: grid; width: 100vw; }
   .pc-switch-btn .pc-btn-label { display: none; }
   .pc-switch-btn { padding: 8px 10px; }
 
   .film-hero { min-height: auto; }
-  .hero-content { padding: 34px 0 28px; }
-  .hero-logo-wrap { padding: 8px 14px; max-width: 280px; }
-  .hero-title-ko { font-size: 1.55rem; }
-  .hero-logline { font-size: 0.92rem; }
+  .hero-content { padding: 28px 0 26px; }
+  .hero-logo-wrap { max-width: 260px; margin-bottom: 10px; }
+  .hero-title-ko { font-size: 1.5rem; }
+  .hero-logline { font-size: 0.9rem; }
   .hero-cta-row { flex-direction: column; align-items: stretch; }
   .hero-cta-row .btn { width: 100%; }
 
@@ -2402,7 +2421,7 @@ button { font-family: inherit; cursor: pointer; }
   .section-head { margin-bottom: 24px; }
   .synopsis-editorial { padding: 20px 18px; }
 
-  /* Smooth thumb-swipe horizontal rail on mobile for Storyboard & Cast */
+  /* Smooth thumb-swipe horizontal rail on mobile for Storyboard */
   .storyboard-rail {
     display: flex;
     overflow-x: auto;
@@ -2424,7 +2443,7 @@ button { font-family: inherit; cursor: pointer; }
   .customs-strip { grid-template-columns: 1fr; }
   .ost-char-tracks { grid-template-columns: 1fr; }
   .ost-featured-box { padding: 20px 16px; }
-  .melody-arc-row { grid-template-columns: 74px repeat(5, 1fr); font-size: 0.68rem; }
+  .melody-arc-row { grid-template-columns: 64px repeat(5, 1fr); font-size: 0.66rem; }
 
   .craft-grid-2, .craft-grid-3 { grid-template-columns: 1fr; }
   .hist-card { grid-template-columns: 1fr; }
@@ -2432,16 +2451,21 @@ button { font-family: inherit; cursor: pointer; }
   .hist-body { padding: 14px 16px 16px; }
   .roadmap-grid { grid-template-columns: 1fr; }
 
-  /* Deck Mobile Readability Mode */
+  /* Deck Mobile Readability Mode — override any inline grid columns! */
   .ppt-slide {
     padding: 18px 16px 16px;
     min-height: auto;
     border-radius: 16px;
   }
-  .ppt-grid-2, .ppt-grid-3, .ppt-grid-4, .ppt-grid-5, .ppt-grid-6 {
-    grid-template-columns: 1fr;
+  .ppt-slide-head { flex-wrap: wrap; gap: 4px; }
+  .ppt-running-title { display: none; }
+  .ppt-grid-2, .ppt-grid-3, .ppt-grid-4, .ppt-grid-5, .ppt-grid-6,
+  .ppt-card[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
   }
-  .ppt-headline { font-size: 1.22rem; margin-bottom: 14px; }
+  .ppt-headline { font-size: 1.18rem; margin-bottom: 14px; }
+  .deck-toolbar { gap: 6px; }
+  .tool-btn { padding: 7px 11px; font-size: 0.76rem; }
   .deck-nav-strip { flex-direction: column; align-items: stretch; }
   .deck-pager { justify-content: space-between; }
   .slide-num-strip {
