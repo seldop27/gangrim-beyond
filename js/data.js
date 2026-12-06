@@ -60,6 +60,8 @@ window.GANGRIM_DATA = {
       ],
       defaultImg2d: "assets/characters/gangrim-3-2d.webp",
       defaultImg3d: "assets/characters/gangrim-3-3d.webp",
+      imgCutout: "assets/v24/image-10-6.webp",
+      avatar: "assets/v24/image-12-9.webp",
       cardStageLabel: "3단계 성장 · 2D/3D",
       bible: {
         identity: "저승으로 향하는 공주 · 가족을 찾는 공주 · 싸우는 공주",
@@ -95,6 +97,8 @@ window.GANGRIM_DATA = {
       summary: "무쇠솥의 김을 타고 피어오르는 조왕신. 끼니를 거르는 강림에게 성을 내지만, 저승행을 결심한 강림을 위해 밤새 세 오빠의 옷감으로 주머니를 짓고 흰 떡과 가위를 챙겨 보내는 헌신적인 보호자다.",
       defaultImg2d: "assets/characters/gangsuk-2d.webp",
       defaultImg3d: "assets/characters/gangsuk-3d.webp",
+      imgCutout: "assets/v24/image-11-2.webp",
+      avatar: "assets/v24/image-12-2.webp",
       bible: {
         identity: "사남매를 먹이고 입히며 길러 온 집안의 보호자",
         desire: "여섯 식구가 다시 단란하게 모여 화목하게 사는 것, 강림이 지금의 삶을 돌보는 것",
@@ -126,6 +130,8 @@ window.GANGRIM_DATA = {
       summary: "세화(호랑이와 닭)가 그려진 대문 앞에서 피어오르는 문전신. 지쳐 잠든 강림에게 말없이 이불을 덮어 주며, 저승으로 떠나는 강림에게 적패지의 규율과 이승·저승의 시간 차를 일러 준다.",
       defaultImg2d: "assets/characters/gangsik-2d.webp",
       defaultImg3d: "assets/characters/gangsik-3d.webp",
+      imgCutout: "assets/v24/image-11-3.webp",
+      avatar: "assets/v24/image-12-3.webp",
       bible: {
         identity: "집의 드나듦을 수호하고 안과 밖의 경계를 지키는 문지기",
         desire: "남은 가족을 안전히 지키고 강림이 무사히 돌아오는 것",
@@ -156,6 +162,8 @@ window.GANGRIM_DATA = {
       summary: "세 삽살개의 맏형. 하얀 복슬털 사이로 동그란 눈을 드러내고 혀를 내민 채 웃는 밝은 성격으로, 갈래길에서 강림을 가장 먼저 따르며 위험 앞에서도 주저 없이 강림 편에 선다. 실은 세 오빠의 수명을 대신 살아 짐승이 된 가미 부인의 장남이다.",
       defaultImg2d: "assets/characters/seolgi-2d.webp",
       defaultImg3d: "assets/characters/seolgi-3d.webp",
+      imgCutout: "assets/v24/image-11-4.webp",
+      avatar: "assets/v24/image-12-6.webp",
       bible: {
         identity: "강림의 첫 번째 길동무이자 저승의 수호동물(정체는 가미 부인의 장남 병길)",
         desire: "대신 누린 삶의 빚을 갚고 떳떳하게 사는 것, 그리고 흰 떡!",
@@ -188,6 +196,8 @@ window.GANGRIM_DATA = {
       summary: "세 삽살개의 둘째. 복슬복슬한 하얀 앞머리가 눈을 완전히 덮어 엉뚱한 방향으로 행진하곤 하지만, 누구보다 예민한 코로 안개 낀 갈래길의 표지와 가짜 적패지의 냄새를 정확히 추적한다.",
       defaultImg2d: "assets/characters/siru-2d.webp",
       defaultImg3d: "assets/characters/siru-3d.webp",
+      imgCutout: "assets/v24/image-11-5.webp",
+      avatar: "assets/v24/image-12-7.webp",
       bible: {
         identity: "안개 속 갈래길의 길잡이이자 단서 추적 담당(정체는 가미 부인의 차남 병구)",
         desire: "남의 수명을 훔치지 않고 떳떳하게 곁을 지키는 것",
@@ -219,6 +229,8 @@ window.GANGRIM_DATA = {
       summary: "흙에 많이 굴러 머리 위에 나뭇잎을 달고 다니는 느긋한 막내. 매사에 반쯤 감긴 눈으로 재채기를 터뜨려 엄숙한 분위기를 깨지만, 절정부에서 가미 부인의 바느질 바구니를 은근슬쩍 아궁이에 던져 넣어 모든 희생자의 혼을 해방한다.",
       defaultImg2d: "assets/characters/jeolmi-2d.webp",
       defaultImg3d: "assets/characters/jeolmi-3d.webp",
+      imgCutout: "assets/v24/image-11-6.webp",
+      avatar: "assets/v24/image-12-8.webp",
       bible: {
         identity: "분위기 환기 담당이자 결정적 승부수를 날리는 막내(정체는 가미 부인의 삼남 병결)",
         desire: "흰 떡을 배불리 먹고 가족들과 오래 행복하게 사는 것",
@@ -250,6 +262,8 @@ window.GANGRIM_DATA = {
       summary: "밀려드는 망자와 까마귀의 습격으로 일손 부족에 시달리는 저승 본청의 관리. 처음에는 유능한 강림에게 어리숙해 보이지만, 우는 아이의 사정을 헤아려 달래는 모습으로 '실무 능력'과 '마음을 돌보는 일'의 차이를 깨닫게 해 준다.",
       defaultImg2d: "assets/characters/naru-2d.webp",
       defaultImg3d: "assets/characters/naru-3d.webp",
+      imgCutout: "assets/v24/image-11-7.webp",
+      avatar: "assets/v24/image-12-5.webp",
       bible: {
         identity: "현몽 심사와 노잣돈 호위를 맡아 망자와 이승 가족의 인연을 잇는 저승 공무원",
         desire: "모든 망자가 부족함이나 외로움 없이 저승에서 화목하게 정착하는 것",
@@ -280,6 +294,8 @@ window.GANGRIM_DATA = {
       summary: "육중한 풍채와 검붉은 왕복으로 저승의 권위를 구현하는 통치자. 강림과의 목검 대련으로 실력을 인정해 조사 임무를 맡기며, 잔치 밤 강림의 불안을 위로한다. 결말에는 강림의 자청을 받아들여 차기 지도자이자 '저승의 공주'로 맞아들인다.",
       defaultImg2d: "assets/characters/raon-2d.webp",
       defaultImg3d: "assets/characters/raon-3d.webp",
+      imgCutout: "assets/v24/image-11-8.webp",
+      avatar: "assets/v24/image-12-4.webp",
       bible: {
         identity: "명부를 관장하며 저승의 질서를 수호하는 왕이자, 부족한 이를 이끄는 어른",
         desire: "흔들린 저승의 질서를 바로잡고 모든 주민이 평온히 사는 것",
@@ -310,6 +326,8 @@ window.GANGRIM_DATA = {
       summary: "앓는 삼형제를 살리려 강림의 세 오빠에게 화장을 입히고 가짜 적패지로 대신 바친 장본인. 붉은 실 바느질로 산 사람의 혼을 저승에 바쳐 아들들을 되찾으려 한다. 가족을 위한다는 명분이 타인을 해칠 때 도달하는 파국을 보여 주는 강림의 그림자다.",
       defaultImg2d: "assets/characters/gami-2d.webp",
       defaultImg3d: "assets/characters/gami-3d.webp",
+      imgCutout: "assets/v24/image-11-9.webp",
+      avatar: "assets/v24/image-12-10.webp",
       bible: {
         identity: "삼형제를 곁에 붙잡아 두기 위해 금지된 주술을 멈추지 않는 어머니",
         desire: "아들 삼형제가 살아 숨 쉬며 자신 곁에 영원히 머무는 것",

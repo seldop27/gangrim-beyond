@@ -1,554 +1,507 @@
-// Main interactive logic for index.html
-(() => {
+// <강림: 저승으로 가는 길> 공식 영화 웹사이트 메인 인터랙션
+(function () {
   const D = window.GANGRIM_DATA;
   if (!D) return;
 
-  // 1. Mobile Nav Toggle
-  const navToggle = document.getElementById("navToggle");
-  const navLinks = document.getElementById("navLinks");
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-    navLinks.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => navLinks.classList.remove("open"))
-    );
-  }
+  // 1. Hero Cinematic Backdrop Scene Switcher
+  const HERO_SCENES = [
+    { label: "저승 고을", desc: "남청빛 밤하늘 아래 붉은 등불이 이어진 차사 본청과 한옥 마을" },
+    { label: "갈래길과 헹기못", desc: "빛바랜 안개 속 절벽 길과 도깨비불, 경계의 시험대" },
+    { label: "저승왕의 궁궐", desc: "조선 궁중 의례와 단청의 위엄으로 세운 저승왕 라온의 정전" },
+    { label: "이승 강림의 집", desc: "가택신의 보살핌 아래 대문이 열려 있어도 따뜻한 사남매의 집" }
+  ];
+  let currentScene = 0;
+  let sceneTimer = null;
 
-  // 2. Genre Pills
-  const genrePills = document.getElementById("genrePills");
-  if (genrePills) {
-    genrePills.innerHTML = D.meta.genre.map((g) => `<span class="pill">${g}</span>`).join("");
-  }
-
-  // 3. Hero 3D/2D Toggle
-  const heroStage = document.getElementById("heroStage");
-  document.querySelectorAll("[data-hero-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-hero-mode]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      heroStage.classList.toggle("show-2d", btn.dataset.heroMode === "2d");
+  function setHeroScene(idx) {
+    currentScene = idx % HERO_SCENES.length;
+    document.querySelectorAll(".hero-bg-slide").forEach((el, i) => {
+      el.classList.toggle("active", i === currentScene);
     });
-  });
-
-  // 4. Lightbox Utility
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxCaption = document.getElementById("lightboxCaption");
-  const lightboxClose = document.getElementById("lightboxClose");
-
-  function openLightbox(src, caption = "") {
-    lightboxImg.src = src;
-    lightboxImg.alt = caption;
-    lightboxCaption.textContent = caption;
-    lightbox.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  lightboxClose.addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
-  });
-
-  // 5. Research Tabs (Disney Cases / Korean Myths / 9-Version Matrix)
-  document.querySelectorAll("[data-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(btn.dataset.tab).classList.add("active");
+    document.querySelectorAll(".scene-thumb-btn").forEach((btn, i) => {
+      btn.classList.toggle("active", i === currentScene);
     });
-  });
+    const cap = document.getElementById("sceneCaption");
+    const cnt = document.getElementById("sceneCounter");
+    if (cap) {
+      const s = HERO_SCENES[currentScene];
+      cap.innerHTML = `<strong>${s.label}</strong> — ${s.desc}`;
+    }
+    if (cnt) cnt.textContent = `0${currentScene + 1} / 0${HERO_SCENES.length}`;
+  }
 
-  // Disney Precedent Cards
-  const stepLabels = ["이별", "출발", "유대", "새 가족"];
-  document.getElementById("disneyGrid").innerHTML = D.research.disneyCases
-    .map(
-      (c) => `
-    <article class="disney-card ${c.highlight ? "highlight" : ""}">
-      <div class="disney-thumb" data-zoom="${c.img}" data-caption="${c.title} (${c.year})">
-        <img src="${c.img}" alt="${c.title}" loading="lazy" />
-      </div>
-      <div class="disney-body">
-        <div class="meta-yr">${c.year}</div>
-        <h4>${c.title}</h4>
-        <ul class="disney-steps">
-          ${c.steps
-            .map(
-              (s, i) => `<li><span class="step-tag">${stepLabels[i]}</span><span>${s}</span></li>`
-            )
-            .join("")}
-        </ul>
-      </div>
-    </article>`
-    )
-    .join("");
+  function initHeroScenes() {
+    document.querySelectorAll(".scene-thumb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setHeroScene(Number(btn.dataset.scene));
+        clearInterval(sceneTimer);
+        sceneTimer = setInterval(() => setHeroScene(currentScene + 1), 6500);
+      });
+    });
+    sceneTimer = setInterval(() => setHeroScene(currentScene + 1), 6500);
+  }
 
-  // Myth Comparison Grid
-  document.getElementById("mythGrid").innerHTML = D.research.mythComparison
-    .map(
-      (m) => `
-    <article class="myth-card ${m.isOurs ? "ours" : ""}">
-      <h4>${m.name}</h4>
-      <p class="myth-orig">${m.original}</p>
-      <span class="myth-badge">${m.barrier}</span>
-    </article>`
-    )
-    .join("");
-
-  // 9-Version Matrix
-  const featuredSet = new Set(D.research.featuredVariants);
-  document.getElementById("variantMatrix").innerHTML = `
-    <table class="variant-table">
-      <thead>
-        <tr>
-          <th>서사 단락 (〈차사본풀이〉 아홉 판본 비교)</th>
-          ${D.research.variants
-            .map(
-              (v, idx) =>
-                `<th class="${featuredSet.has(idx) ? "col-featured" : ""}">${v}${
-                  featuredSet.has(idx) ? "<br/><small>★ 선정</small>" : ""
-                }</th>`
-            )
-            .join("")}
-        </tr>
-      </thead>
-      <tbody>
-        ${D.research.variantRows
-          .map(
-            (r) => `
-          <tr>
-            <td><strong>${r.group}</strong><br/><span style="color:var(--ink-muted); font-size:0.8rem;">${r.label}</span></td>
-            ${r.vals
-              .map(
-                (val, idx) =>
-                  `<td class="${featuredSet.has(idx) ? "col-featured" : ""}">${
-                    val
-                      ? '<span class="dot-yes" title="포함"></span>'
-                      : '<span class="dot-no" title="미포함"></span>'
-                  }</td>`
-              )
-              .join("")}
-          </tr>`
-          )
-          .join("")}
-      </tbody>
-    </table>`;
-  document.getElementById("variantSource").textContent = "출처: " + D.research.variantSource;
-
-  // 6. Cast Grid (opens dedicated character.html?id=...)
-  const castGrid = document.getElementById("castGrid");
-  castGrid.innerHTML = D.characters
-    .map((c, idx) => {
-      const isFeatured = idx === 0;
-      const isVillain = c.group === "villain";
-      return `
-      <a class="char-card ${isFeatured ? "featured" : ""}" href="character.html?id=${c.id}">
-        <div class="char-media">
-          <span class="char-badge ${isVillain ? "villain" : ""}">${c.groupLabel}</span>
-          <img class="art-3d" src="${c.defaultImg3d}" alt="${c.name} 3D 렌더" loading="lazy" />
-          <img class="art-2d" src="${c.defaultImg2d}" alt="${c.name} 2D 원화" loading="lazy" />
-          <span class="char-swap-hint">${c.cardStageLabel || "2D ↔ 3D"}</span>
+  // 2. 5-Act Cinematic Storyboard Gallery
+  function renderStoryboards() {
+    const rail = document.getElementById("storyboardRail");
+    if (!rail) return;
+    rail.innerHTML = D.storyActs.map((a) => `
+      <article class="still-card">
+        <div class="still-frame" data-zoom-src="${a.img}" data-zoom-caption="[${a.num} ${a.act}] ${a.title} — ${a.caption}">
+          <img src="${a.img}" alt="${a.act} ${a.title}" loading="lazy" />
+          <span class="still-act-badge">${a.num} · ${a.act}</span>
         </div>
-        <div class="char-info">
-          <div class="char-name-row">
-            <h3 class="char-name">${c.name}</h3>
-            <span class="char-en">${c.enName}</span>
+        <div class="still-body">
+          <h4>${a.title}</h4>
+          <p>${a.caption}</p>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // 3. Meet the Characters — Transparent Cutout Poster Cards
+  function getCharTheme(c) {
+    if (c.id === "gangrim") return "theme-center";
+    if (c.group === "living") return "theme-living";
+    if (["seolgi", "siru", "jeolmi"].includes(c.id)) return "theme-dogs";
+    if (c.group === "villain") return "theme-villain";
+    return "theme-underworld";
+  }
+
+  function renderCharacters(filter = "all") {
+    const grid = document.getElementById("castPosterGrid");
+    if (!grid) return;
+    const list = filter === "all" ? D.characters : D.characters.filter((c) => c.group === filter);
+    grid.innerHTML = list.map((c) => `
+      <a class="cast-poster-card" href="character.html?id=${c.id}">
+        <div class="cast-stage ${getCharTheme(c)}">
+          <span class="cast-group-tag">${c.groupLabel}</span>
+          <span class="cast-2d3d-pill">${c.id === "gangrim" ? "3단계 · 2D↔3D" : "2D ↔ 3D"}</span>
+          <img src="${c.imgCutout || c.defaultImg2d}" alt="${c.name}" loading="lazy" />
+        </div>
+        <div class="cast-info">
+          <div class="cast-name-line">
+            <h3 class="cast-name">${c.name}</h3>
+            <span class="cast-en">${c.enName}</span>
           </div>
-          <div class="char-role">${c.role}</div>
-          <p class="char-tagline">${isFeatured ? c.summary : c.tagline}</p>
-          <span class="char-cta">${
-            isFeatured ? "3단계 성장 · 2D/3D 슬라이더 보기 →" : "캐릭터 바이블 · 2D/3D 비교 →"
-          }</span>
+          <div class="cast-role">${c.role}</div>
+          <p class="cast-tagline">${c.tagline}</p>
+          <span class="cast-open-cta">
+            <span>2D↔3D 캐릭터 바이블 열기</span>
+            <span>→</span>
+          </span>
         </div>
-      </a>`;
-    })
-    .join("");
+      </a>
+    `).join("");
+  }
 
-  document.querySelectorAll("[data-cast-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-cast-mode]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      castGrid.classList.toggle("mode-2d", btn.dataset.castMode === "2d");
+  function initCastFilters() {
+    document.querySelectorAll("#castFilters .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#castFilters .filter-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCharacters(btn.dataset.filter);
+      });
     });
-  });
+  }
 
-  // 7. Interactive Relationship Map
-  const relItemsLeft = [
+  // 4. Interactive Relationship Map
+  const REL_LEFT = [
     {
-      id: "chiwon",
-      linkId: "gangrim",
+      key: "chiwon",
       name: "치원 원님",
-      sub: "능력은 인정하나 마음은 모르는 이승의 상사",
-      avatar: "assets/characters/gangrim-1-2d.webp",
-      tag: "이승의 결핍 · 이해",
-      copy: "강림의 뛰어난 실무 능력을 알아보지만 개인적 결핍과 그리움까지는 채워 주지 못하는 상사. 여정에서 만난 저승왕 라온과 선명히 대비됩니다."
+      value: "이해의 부재",
+      sub: "능력은 인정하나 마음은 모르는 상사",
+      desc: "강림의 실무 능력과 집념을 알아보고 저승행을 허가하지만, 결핍에서 비롯된 외로움까지 헤아리지는 못한다.",
+      avatarText: "원님",
+      charId: "gangrim"
     },
     {
-      id: "gangsuk",
-      linkId: "gangsuk",
+      key: "gangsuk",
       name: "가택신 강숙 · 강식",
-      sub: "당연하게 여기던 집의 돌봄",
-      avatar: "assets/characters/gangsuk-3d.webp",
-      tag: "이승의 남은 가족 · 돌봄",
-      copy: "세 오빠를 찾겠다며 집을 떠나면서 강림이 소홀히 대했던 보호자들. 저승 여정 중 빈자리를 깨닫고, 결말에 저승 새집으로 함께 이주해 진정한 한 식구가 됩니다."
+      value: "당연시했던 돌봄",
+      sub: "곁을 지켜 온 집의 수호자들",
+      desc: "부엌과 대문에서 사남매를 길러 온 남은 가족. 강림은 떠난 뒤에야 두 가택신의 온기와 빈자리를 깨닫는다.",
+      avatar: "assets/v24/image-12-2.webp",
+      charId: "gangsuk"
     },
     {
-      id: "brothers",
-      linkId: "gangrim",
-      name: "세 오빠 (강산·강해·강천)",
-      sub: "옥 윷을 나눠 가진, 되찾고 싶은 잃어버린 가족",
-      avatar: "assets/storyboard/act1.webp",
-      tag: "여정의 출발점 · 가족",
-      copy: "가미 부인의 가짜 적패지로 대신 바쳐져 오래전 세상을 떠났던 세 오빠. 강림은 이들을 되살리려는 유혹을 거부하는 대신, 차사가 되어 저승에서 영원히 다시 만납니다."
+      key: "brothers",
+      name: "세 오빠",
+      value: "잃어버린 가족",
+      sub: "옥 윷을 나눠 가진 그리움의 출발점",
+      desc: "관리가 되겠다며 떠난 뒤 실종된 세 오빠. 강림을 저승으로 이끈 동력이자, 결말에 저승 새집에서 다시 만나는 가족.",
+      avatarText: "세 오빠",
+      charId: "gangrim"
     }
   ];
 
-  const relItemsRight = [
+  const REL_RIGHT = [
     {
-      id: "raon",
-      linkId: "raon",
+      key: "raon",
       name: "저승왕 라온",
-      sub: "결핍을 알아보고 길을 맡기는 어른 (이해)",
-      avatar: "assets/characters/raon-3d.webp",
-      tag: "여정의 멘토 · 이해와 인정",
-      copy: "목검 대련으로 강림의 실력을 인정해 조사 임무를 부여하고, 잔치 밤 강림의 불안을 위로합니다. 결말에는 강림을 저승의 공주이자 새 가족으로 맞아들입니다."
+      value: "이해의 회복",
+      sub: "결핍을 알아보고 길을 맡기는 어른",
+      desc: "목검 대련으로 강림의 실력을 인정하고 잔치 밤 불안을 위로하며, 끝내 차사이자 저승의 공주로 맞아들인다.",
+      avatar: "assets/v24/image-12-4.webp",
+      charId: "raon"
     },
     {
-      id: "naru",
-      linkId: "naru",
+      key: "naru",
       name: "선배 차사 나루",
-      sub: "혼자 일하던 강림에게 보여 준 동료의 일 (돌봄)",
-      avatar: "assets/characters/naru-3d.webp",
-      tag: "여정의 동료 · 돌봄과 연대",
-      copy: "우는 아이를 달래고 망자 한 사람 한 사람의 마음을 살피는 태도로, 강림이 '실무 능력' 너머의 '돌봄'을 깨닫게 해 주는 저승 본청의 선배."
+      value: "돌봄의 배움",
+      sub: "혼자 일하던 강림에게 보여 준 동료의 일",
+      desc: "밀려드는 행정 속에서도 망자 한 사람의 마음을 끝까지 살피는 모습으로, 강림에게 진짜 돌봄을 가르친다.",
+      avatar: "assets/v24/image-12-5.webp",
+      charId: "naru"
     },
     {
-      id: "sapsal",
-      linkId: "seolgi",
+      key: "dogs",
       name: "세 삽살개 (설기·시루·절미)",
-      sub: "세 오빠의 삶을 대신 산 새 길동무 (가족)",
-      avatar: "assets/characters/seolgi-3d.webp",
-      tag: "여정의 길동무 · 선택으로 맺은 연대",
-      copy: "정체는 가미 부인의 삼형제이나, 대신 누린 삶에 부채감을 느끼고 어머니의 회유를 뿌리친 채 강림을 구해 내는 결정적 반전의 동반자들."
+      value: "새 가족의 연대",
+      sub: "세 오빠의 삶을 대신 산 길동무",
+      desc: "흰 떡으로 맺은 인연에서 시작해, 절정부에서 친어머니 가미 부인의 회유를 뿌리치고 강림의 편에 선 진정한 동료.",
+      avatar: "assets/v24/image-12-6.webp",
+      charId: "seolgi"
     },
     {
-      id: "gami",
-      linkId: "gami",
+      key: "gami",
       name: "가미 부인 (거울상)",
-      sub: "같은 그리움, 남을 희생시키는 메인 빌런",
-      avatar: "assets/characters/gami-3d.webp",
-      tag: "강림 ↔ 가미 부인 · 거울상 대비",
-      copy: "가족과 함께하고 싶다는 같은 그리움을 품었으나, 타인의 수명을 빼앗는 극단적 집착으로 치달은 강림의 그림자. 오빠들을 되살려 주겠다는 제안을 거절하며 강림의 성장이 완성됩니다.",
-      villain: true
+      value: "왜곡된 가족애",
+      sub: "같은 그리움, 남을 희생시킨 대적자",
+      desc: "가족과 영원히 함께하고 싶다는 소망을 위해 남의 수명을 빼앗은 어머니. 강림이 단호히 거절해야 할 그림자다.",
+      avatar: "assets/v24/image-12-10.webp",
+      charId: "gami"
     }
   ];
 
-  function renderRelList(el, items) {
-    el.innerHTML = items
-      .map(
-        (it) => `
-      <button class="rel-node ${it.villain ? "villain active" : ""}" data-rel="${it.id}">
-        <div class="rel-avatar"><img src="${it.avatar}" alt="${it.name}" loading="lazy" /></div>
-        <div>
-          <div class="rel-node-title">${it.name}</div>
-          <div class="rel-node-sub">${it.sub}</div>
-        </div>
-      </button>`
-      )
-      .join("");
+  function selectRelation(item) {
+    document.querySelectorAll(".rel-node").forEach((n) => n.classList.toggle("active", n.dataset.relKey === item.key));
+    const stage = document.getElementById("relCenterStage");
+    if (!stage) return;
+    const avatarSrc = item.avatar || "assets/v24/image-12-9.webp";
+    stage.innerHTML = `
+      <img class="rel-center-avatar" src="${avatarSrc}" alt="${item.name}" />
+      <div class="rel-center-badge">${item.value}</div>
+      <h4>강림 ↔ ${item.name}</h4>
+      <p>${item.desc}</p>
+      <a class="rel-center-link" href="character.html?id=${item.charId}">상세 바이블 보기 →</a>
+    `;
   }
 
-  renderRelList(document.getElementById("relLeft"), relItemsLeft);
-  renderRelList(document.getElementById("relRight"), relItemsRight);
+  function initRelations() {
+    const left = document.getElementById("relLeftList");
+    const right = document.getElementById("relRightList");
+    if (!left || !right) return;
 
-  const allRel = [...relItemsLeft, ...relItemsRight];
-  document.querySelectorAll(".rel-node").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".rel-node").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const item = allRel.find((x) => x.id === btn.dataset.rel);
-      if (!item) return;
-      document.getElementById("relTag").textContent = item.tag;
-      document.getElementById("relCopy").textContent = item.copy;
-      document.getElementById("relLink").href = `character.html?id=${item.linkId}`;
-    });
-  });
-
-  // 8. 5-Act Storyboard
-  document.getElementById("actsGrid").innerHTML = D.storyActs
-    .map(
-      (a) => `
-    <article class="act-card">
-      <div class="act-img" data-zoom="${a.img}" data-caption="${a.act} · ${a.title} — ${a.caption}">
-        <img src="${a.img}" alt="${a.act} 스토리보드" loading="lazy" />
-      </div>
-      <div class="act-body">
-        <div class="act-label">${a.num} · ${a.act}</div>
-        <h3 class="act-title">${a.title}</h3>
-        <ul class="act-beats">
-          ${a.beats.map((b) => `<li>${b}</li>`).join("")}
-        </ul>
-      </div>
-    </article>`
-    )
-    .join("");
-
-  // 9. Musical Numbers + Leitmotif Timeline
-  document.getElementById("gangrimSongs").innerHTML = D.songs.gangrim
-    .map(
-      (s) => `
-    <article class="song-card main-song">
-      <div class="song-top">
-        <span class="song-type">${s.type}</span>
-        <span class="song-ko">${s.ko}</span>
-      </div>
-      <h4 class="song-en">${s.en}</h4>
-      <p class="song-desc">${s.desc}</p>
-    </article>`
-    )
-    .join("");
-
-  document.getElementById("charSongsGrid").innerHTML = D.songs.characters
-    .map(
-      (s) => `
-    <article class="song-card">
-      <div class="char-song-head">
+    const makeBtn = (item) => `
+      <button type="button" class="rel-node" data-rel-key="${item.key}">
+        ${item.avatar
+          ? `<img class="rel-avatar" src="${item.avatar}" alt="${item.name}" />`
+          : `<span class="rel-avatar-text">${item.avatarText}</span>`}
         <div>
-          <span class="song-type">${s.type}</span>
-          <div style="font-size:0.78rem; color:var(--ink-light); font-weight:700;">${s.singer}</div>
+          <strong>${item.name}</strong>
+          <span>${item.sub}</span>
         </div>
-        <a href="character.html?id=${s.charId}" class="char-song-avatar" title="${s.singer} 바이블 보기">
-          <img src="${s.avatar}" alt="${s.singer}" loading="lazy" />
-        </a>
-      </div>
-      <h4 class="song-en" style="font-size:1.08rem;">${s.en}</h4>
-      <div class="song-ko" style="margin-bottom:8px;">${s.ko}</div>
-      <p class="song-desc">${s.desc}</p>
-    </article>`
-    )
-    .join("");
+      </button>
+    `;
 
-  const tl = D.songs.timeline;
-  document.getElementById("leitmotifGrid").innerHTML = `
-    <div></div>
-    ${tl.map((t) => `<div class="lm-act">${t.act}</div>`).join("")}
-    <div class="row-label">I Want Song</div>
-    ${tl
-      .map((t) =>
-        t.iwant ? `<div class="lm-dot crimson">${t.iwant}</div>` : `<div class="lm-empty"></div>`
-      )
-      .join("")}
-    <div class="row-label">Main Theme</div>
-    ${tl
-      .map((t) =>
-        t.main ? `<div class="lm-dot">${t.main}</div>` : `<div class="lm-empty"></div>`
-      )
-      .join("")}
-  `;
+    left.innerHTML = REL_LEFT.map(makeBtn).join("");
+    right.innerHTML = REL_RIGHT.map(makeBtn).join("");
 
-  // 10. World Realm Switcher + Customs + Historical Records
-  const realmTabs = document.getElementById("realmTabs");
-  const realmPanel = document.getElementById("realmPanel");
+    const all = [...REL_LEFT, ...REL_RIGHT];
+    document.querySelectorAll(".rel-node").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = all.find((x) => x.key === btn.dataset.relKey);
+        if (found) selectRelation(found);
+      });
+    });
+    selectRelation(REL_RIGHT[2]); // Default: 세 삽살개
+  }
 
+  // 5. Explore the Realms
   function renderRealm(realmId) {
-    const r = D.world.realms.find((x) => x.id === realmId) || D.world.realms[0];
-    realmTabs.querySelectorAll(".realm-btn").forEach((b) =>
-      b.classList.toggle("active", b.dataset.realm === r.id)
-    );
-    realmPanel.innerHTML = `
-      <div class="realm-gallery ${r.images.length > 1 ? "two-up" : ""}">
-        ${r.images
-          .map(
-            (img) => `
-          <figure class="realm-figure" data-zoom="${img.src}" data-caption="${img.title} — ${img.caption}">
-            <img src="${img.src}" alt="${img.title}" />
-            <figcaption><strong>${img.title}</strong>${img.caption}</figcaption>
-          </figure>`
-          )
-          .join("")}
+    const realm = D.world.realms.find((r) => r.id === realmId) || D.world.realms[0];
+    const box = document.getElementById("realmShowcase");
+    if (!box) return;
+    const isTwo = realm.images.length > 1;
+    box.innerHTML = `
+      <div class="realm-art-grid ${isTwo ? "two" : ""}">
+        ${realm.images.map((im) => `
+          <figure class="realm-art-card" style="margin:0;" data-zoom-src="${im.src}" data-zoom-caption="${im.title} — ${im.caption}">
+            <img src="${im.src}" alt="${im.title}" loading="lazy" />
+            <figcaption class="realm-art-caption">
+              <strong>${im.title}</strong>
+              <span>${im.caption}</span>
+            </figcaption>
+          </figure>
+        `).join("")}
       </div>
-      <div class="realm-card">
-        <div class="realm-en">${r.en}</div>
-        <h3>${r.name}</h3>
-        <div class="realm-palette">${r.palette}</div>
-        <p class="realm-desc">${r.desc}</p>
-        <div class="rule-box">
-          <h4>${r.ruleTitle}</h4>
-          <p class="rule-sub">${r.ruleSummary}</p>
-          <ul>${r.ruleBullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+      <div class="realm-lore-panel">
+        <span class="realm-palette-chip">${realm.palette}</span>
+        <h3>${realm.name} · <span style="font-family:var(--font-latin); font-size:0.95rem; opacity:0.75;">${realm.en}</span></h3>
+        <p>${realm.desc}</p>
+        <div class="realm-rule-card">
+          <h4>핵심 규칙 · ${realm.ruleTitle}</h4>
+          <div style="font-size:0.84rem; color:#ffffff; font-weight:600;">${realm.ruleSummary}</div>
+          <ul>
+            ${realm.ruleBullets.map((b) => `<li>${b}</li>`).join("")}
+          </ul>
         </div>
-      </div>`;
-    bindZoomTriggers(realmPanel);
+      </div>
+    `;
   }
 
-  realmTabs.innerHTML = D.world.realms
-    .map(
-      (r, idx) =>
-        `<button class="realm-btn ${idx === 0 ? "active" : ""}" data-realm="${r.id}">${r.name} · ${r.en}</button>`
-    )
-    .join("");
-  realmTabs.querySelectorAll(".realm-btn").forEach((btn) =>
-    btn.addEventListener("click", () => renderRealm(btn.dataset.realm))
-  );
-  renderRealm("living");
+  function initWorld() {
+    renderRealm("living");
+    document.querySelectorAll("#realmTabs .realm-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#realmTabs .realm-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderRealm(btn.dataset.realm);
+      });
+    });
 
-  document.getElementById("customsStrip").innerHTML = D.world.customs
-    .map(
-      (c) => `
-    <article class="custom-card">
-      <div class="custom-tag">${c.tag}</div>
-      <h4>${c.title}</h4>
-      <p><strong style="color:#ffffff;">원형:</strong> ${c.from}<br/>${c.to}</p>
-    </article>`
-    )
-    .join("");
-
-  document.getElementById("histGrid").innerHTML = D.world.historicalRecords
-    .map(
-      (h) => `
-    <article class="hist-card">
-      <div class="hist-thumb" data-zoom="${h.img}" data-caption="${h.title} (${h.subtitle}) — ${h.source}">
-        <img src="${h.img}" alt="${h.title}" loading="lazy" />
-      </div>
-      <div class="hist-body">
-        <span class="hist-num">RECORD ${h.num}</span>
-        <h4>${h.title}</h4>
-        <div class="hist-sub">${h.subtitle}</div>
-        <p>${h.desc}</p>
-        <div class="hist-src">${h.source}</div>
-      </div>
-    </article>`
-    )
-    .join("");
-
-  // 11. IP Rights & Expansion
-  document.getElementById("ipRightsGrid").innerHTML = D.ipStrategy.rights
-    .map(
-      (r) => `
-    <article class="ip-card">
-      <div class="ip-visual" data-zoom="${r.img}" data-caption="${r.type} · ${r.title} (${r.imgNote})">
-        <img src="${r.img}" alt="${r.title}" loading="lazy" />
-      </div>
-      <div class="ip-body">
-        <div class="ip-meta">
-          <span class="ip-type">${r.type}</span>
-          <span class="ip-num">${r.num}</span>
+    const customs = document.getElementById("customsStrip");
+    if (customs) {
+      customs.innerHTML = D.world.customs.map((c) => `
+        <div class="custom-tile">
+          <div class="custom-tile-tag">${c.tag}</div>
+          <h4>${c.title}</h4>
+          <p><strong style="color:#F5E7C4;">원형:</strong> ${c.from}<br/>${c.to}</p>
         </div>
-        <h3>${r.title}</h3>
-        <p>${r.desc}</p>
-      </div>
-    </article>`
-    )
-    .join("");
-
-  document.getElementById("casePhotos").innerHTML = D.ipStrategy.precedents
-    .map(
-      (p) => `
-    <figure class="case-photo" data-zoom="${p.img}" data-caption="${p.title} — ${p.desc}">
-      <img src="${p.img}" alt="${p.title}" loading="lazy" />
-      <figcaption>${p.title}</figcaption>
-    </figure>`
-    )
-    .join("");
-
-  document.getElementById("localPlanList").innerHTML = D.ipStrategy.localLaunch
-    .map((p) => `<div class="plan-item"><strong>${p.title}</strong><span>${p.desc}</span></div>`)
-    .join("");
-
-  document.getElementById("mascotPlanList").innerHTML = D.ipStrategy.mascot
-    .map((p) => `<div class="plan-item mascot"><strong>${p.title}</strong><span>${p.desc}</span></div>`)
-    .join("");
-
-  document.getElementById("roadmapGrid").innerHTML = D.ipStrategy.roadmap
-    .map(
-      (r) => `
-    <article class="roadmap-card">
-      <div class="roadmap-top">
-        <span class="roadmap-phase">${r.phase}</span>
-        <span class="roadmap-num">${r.num}</span>
-      </div>
-      <h4>${r.title}</h4>
-      <p>${r.desc}</p>
-    </article>`
-    )
-    .join("");
-
-  // 12. 20-Slide Deck Viewer
-  let currentSlide = 0;
-  const deckImg = document.getElementById("deckImg");
-  const deckCounter = document.getElementById("deckCounter");
-  const deckTitle = document.getElementById("deckTitle");
-  const deckNoteText = document.getElementById("deckNoteText");
-  const deckThumbs = document.getElementById("deckThumbs");
-  const deckNote = document.getElementById("deckNote");
-
-  deckThumbs.innerHTML = D.slides
-    .map(
-      (s, i) => `
-    <button class="deck-thumb ${i === 0 ? "active" : ""}" data-slide="${i}" title="${s.num}장: ${s.title}">
-      <img src="assets/slides/slide-${String(s.num).padStart(2, "0")}.webp" alt="슬라이드 ${s.num}" loading="lazy" />
-    </button>`
-    )
-    .join("");
-
-  function showSlide(idx) {
-    currentSlide = (idx + D.slides.length) % D.slides.length;
-    const s = D.slides[currentSlide];
-    const src = `assets/slides/slide-${String(s.num).padStart(2, "0")}.webp`;
-    deckImg.src = src;
-    deckImg.alt = `슬라이드 ${s.num}: ${s.title}`;
-    deckCounter.textContent = `${String(s.num).padStart(2, "0")} / ${D.slides.length}`;
-    deckTitle.textContent = `${s.num}장 · ${s.title}`;
-    deckNoteText.textContent = s.note;
-    deckThumbs.querySelectorAll(".deck-thumb").forEach((t, i) =>
-      t.classList.toggle("active", i === currentSlide)
-    );
+      `).join("");
+    }
   }
 
-  document.getElementById("prevSlide").addEventListener("click", () => showSlide(currentSlide - 1));
-  document.getElementById("nextSlide").addEventListener("click", () => showSlide(currentSlide + 1));
-  deckThumbs.querySelectorAll(".deck-thumb").forEach((btn) =>
-    btn.addEventListener("click", () => showSlide(Number(btn.dataset.slide)))
-  );
+  // 6. Original Soundtrack
+  function renderMusic() {
+    const leadBox = document.getElementById("ostLeadBox");
+    const charBox = document.getElementById("ostCharTracks");
+    if (!leadBox || !charBox) return;
 
-  const openCurrentSlideZoom = () => {
-    const s = D.slides[currentSlide];
-    openLightbox(
-      `assets/slides/slide-${String(s.num).padStart(2, "0")}.webp`,
-      `${s.num}장 · ${s.title} — ${s.note}`
-    );
-  };
-  document.getElementById("deckStage").addEventListener("click", openCurrentSlideZoom);
-  document.getElementById("zoomSlide").addEventListener("click", openCurrentSlideZoom);
+    const tl = D.songs.timeline;
+    leadBox.innerHTML = `
+      <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.14em; color:var(--gold-soft); margin-bottom:12px;">GANGRIM'S TWO LEITMOTIFS</div>
+      ${D.songs.gangrim.map((s) => `
+        <div class="ost-lead-track">
+          <div class="ost-type">${s.type}</div>
+          <div class="ost-en">${s.en}</div>
+          <div class="ost-ko">${s.ko}</div>
+          <p class="ost-desc">${s.desc}</p>
+        </div>
+      `).join("")}
+      <div class="melody-arc-table">
+        <div style="font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.8);">두 선율이 극에 놓이는 자리</div>
+        <div class="melody-arc-row">
+          <div></div>
+          ${tl.map((t) => `<div style="text-align:center; color:rgba(255,255,255,0.72); font-weight:700;">${t.act}</div>`).join("")}
+        </div>
+        <div class="melody-arc-row">
+          <div style="font-weight:700;">I Want Song</div>
+          ${tl.map((t) => `<div class="melody-cell ${t.iwant ? "hit-iwant" : ""}">${t.iwant || "·"}</div>`).join("")}
+        </div>
+        <div class="melody-arc-row">
+          <div style="font-weight:700;">Main Theme</div>
+          ${tl.map((t) => `<div class="melody-cell ${t.main ? "hit-main" : ""}">${t.main || "·"}</div>`).join("")}
+        </div>
+      </div>
+    `;
 
-  document.getElementById("toggleNoteBtn").addEventListener("click", (e) => {
-    const hidden = deckNote.style.display === "none";
-    deckNote.style.display = hidden ? "block" : "none";
-    e.target.textContent = hidden ? "발표 요지 숨기기" : "발표 요지 보기";
-  });
+    const v24Avatars = {
+      gami: "assets/v24/image-9-2.webp",
+      naru: "assets/v24/image-9-3.webp",
+      seolgi: "assets/v24/image-9-4.webp",
+      raon: "assets/v24/image-9-5.webp"
+    };
+    charBox.innerHTML = D.songs.characters.map((s) => `
+      <article class="track-card">
+        <div class="track-top">
+          <img class="track-avatar" src="${v24Avatars[s.charId] || s.avatar}" alt="${s.singer}" loading="lazy" />
+          <div>
+            <div style="font-size:0.72rem; font-weight:800; color:var(--crimson);">${s.type} · ${s.singer}</div>
+            <h4>${s.en}</h4>
+            <div class="track-ko">${s.ko}</div>
+          </div>
+        </div>
+        <p>${s.desc}</p>
+        <a href="character.html?id=${s.charId}" style="font-size:0.78rem; font-weight:700; color:var(--navy); margin-top:auto;">${s.singer} 바이블 보기 →</a>
+      </article>
+    `).join("");
+  }
 
-  document.addEventListener("keydown", (e) => {
-    if (lightbox.classList.contains("open")) return;
-    if (e.key === "ArrowRight") showSlide(currentSlide + 1);
-    if (e.key === "ArrowLeft") showSlide(currentSlide - 1);
-  });
+  // 7. Behind the Craft (3 Archive Tabs)
+  function renderCraft() {
+    const origin = document.getElementById("craft-origin");
+    const history = document.getElementById("craft-history");
+    const ip = document.getElementById("craft-ip");
 
-  showSlide(0);
+    if (origin) {
+      const r = D.research;
+      origin.innerHTML = `
+        <div class="craft-grid-2" style="margin-bottom:20px;">
+          <div class="craft-card">
+            <h3>한국 신화 4종 가족 서사 비교</h3>
+            <div style="display:grid; gap:10px;">
+              ${r.mythComparison.map((m) => `
+                <div style="padding:12px 14px; border-radius:12px; border:1px solid ${m.isOurs ? "var(--navy)" : "var(--border)"}; background:${m.isOurs ? "var(--surface-tint)" : "var(--surface-soft)"};">
+                  <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:3px;">
+                    <strong style="color:${m.isOurs ? "var(--navy)" : "var(--ink)"};">${m.name}</strong>
+                    <span style="font-size:0.74rem; font-weight:800; color:${m.isOurs ? "var(--crimson)" : "var(--ink-muted)"};">${m.barrier}</span>
+                  </div>
+                  <div style="font-size:0.83rem; color:var(--ink-body);">${m.original}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
 
-  // Bind all zoomable images
-  function bindZoomTriggers(root = document) {
-    root.querySelectorAll("[data-zoom]").forEach((el) => {
-      if (el.dataset.zoomBound) return;
-      el.dataset.zoomBound = "1";
-      el.addEventListener("click", () => openLightbox(el.dataset.zoom, el.dataset.caption || ""));
+          <div class="craft-card">
+            <h3>〈차사본풀이〉 9개 판본 단락 비교</h3>
+            <p style="margin:0 0 12px; font-size:0.83rem; color:var(--ink-body);">
+              두 후일담과 장례 의식 묘사를 모두 갖춘 <strong>안사인본 · 김덕삼본</strong>을 기초 판본으로 선정했습니다.
+            </p>
+            <div class="matrix-wrap">
+              <table class="variant-table">
+                <thead>
+                  <tr>
+                    <th>서사 단락</th>
+                    ${r.variants.map((v, i) => `<th class="${r.featuredVariants.includes(i) ? "featured" : ""}">${v}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${r.variantRows.map((row) => `
+                    <tr>
+                      <td>${row.label}</td>
+                      ${row.vals.map((val, i) => {
+                        const feat = r.featuredVariants.includes(i);
+                        return `<td class="${feat ? "featured" : ""}">${val ? `<span class="dot-on ${feat ? "red" : ""}"></span>` : `<span class="dot-off">–</span>`}</td>`;
+                      }).join("")}
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:8px; font-size:0.74rem; color:var(--ink-faint);">${r.variantSource}</div>
+          </div>
+        </div>
+
+        <div class="craft-grid-3">
+          ${r.disneyCases.map((dc) => `
+            <div class="craft-card" style="${dc.highlight ? "border-color:var(--navy); background:var(--surface-tint);" : ""}">
+              <div style="font-size:0.74rem; font-weight:800; color:var(--crimson); margin-bottom:2px;">${dc.year}</div>
+              <h3 style="margin-bottom:10px;">${dc.title}</h3>
+              <ol style="margin:0; padding-left:18px; font-size:0.84rem; color:var(--ink-body); display:grid; gap:5px;">
+                ${dc.steps.map((st) => `<li>${st}</li>`).join("")}
+              </ol>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    if (history) {
+      history.innerHTML = `
+        <div class="hist-grid">
+          ${D.world.historicalRecords.map((h) => `
+            <article class="hist-card">
+              <div class="hist-thumb" data-zoom-src="${h.img}" data-zoom-caption="${h.title} — ${h.source}">
+                <img src="${h.img}" alt="${h.title}" loading="lazy" />
+              </div>
+              <div class="hist-body">
+                <div style="font-size:0.72rem; font-weight:800; color:var(--ink-faint);">HISTORICAL RECORD ${h.num}</div>
+                <h4>${h.title}</h4>
+                <div class="hist-sub">${h.subtitle}</div>
+                <p>${h.desc}</p>
+                <div class="hist-source">${h.source}</div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    if (ip) {
+      const s = D.ipStrategy;
+      ip.innerHTML = `
+        <div class="ip-rights-grid">
+          ${s.rights.map((rt) => `
+            <article class="ip-card">
+              <div class="ip-img" data-zoom-src="${rt.img}" data-zoom-caption="${rt.type}: ${rt.title} (${rt.imgNote})">
+                <img src="${rt.img}" alt="${rt.title}" loading="lazy" />
+              </div>
+              <div class="ip-body">
+                <div style="font-size:0.74rem; font-weight:800; color:var(--crimson);">${rt.num} · ${rt.type}</div>
+                <h4>${rt.title}</h4>
+                <p>${rt.desc}</p>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+
+        <div class="craft-grid-2">
+          <div class="craft-card">
+            <h3>한국 로컬 런칭 (모아나 · 코코 선행 전략 계승)</h3>
+            <div style="display:grid; gap:10px;">
+              ${s.localLaunch.map((item) => `
+                <div style="padding:11px 13px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border);">
+                  <strong style="display:block; color:var(--navy); font-size:0.9rem;">${item.title}</strong>
+                  <span style="font-size:0.83rem; color:var(--ink-body);">${item.desc}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div class="craft-card">
+            <h3>세 삽살개 마스코트 & 펫 리테일</h3>
+            <div style="display:grid; gap:10px;">
+              ${s.mascot.map((item) => `
+                <div style="padding:11px 13px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border);">
+                  <strong style="display:block; color:var(--navy); font-size:0.9rem;">${item.title}</strong>
+                  <span style="font-size:0.83rem; color:var(--ink-body);">${item.desc}</span>
+                </div>
+              `).join("")}
+            </div>
+            <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              ${s.precedents.map((p) => `
+                <div style="border-radius:10px; overflow:hidden; border:1px solid var(--border); cursor:zoom-in;" data-zoom-src="${p.img}" data-zoom-caption="${p.title} — ${p.desc}">
+                  <img src="${p.img}" alt="${p.title}" style="width:100%; aspect-ratio:16/10; object-fit:cover;" loading="lazy" />
+                  <div style="padding:6px 8px; font-size:0.75rem; font-weight:700; color:var(--navy);">${p.title}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          ${s.roadmap.map((rm) => `
+            <div class="roadmap-card">
+              <span>${rm.num} · ${rm.phase}</span>
+              <h4>${rm.title}</h4>
+              <p>${rm.desc}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("#craftTabs .craft-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#craftTabs .craft-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".craft-panel").forEach((p) => p.classList.remove("active"));
+        const panel = document.getElementById(`craft-${btn.dataset.craft}`);
+        if (panel) panel.classList.add("active");
+      });
     });
   }
-  bindZoomTriggers(document);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initHeroScenes();
+    renderStoryboards();
+    renderCharacters("all");
+    initCastFilters();
+    initRelations();
+    initWorld();
+    renderMusic();
+    renderCraft();
+  });
 })();

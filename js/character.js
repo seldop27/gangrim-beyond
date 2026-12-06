@@ -22,7 +22,7 @@
     ["나이 · 성별", `${char.age} · ${char.gender}`],
     ["상징 소품", char.symbol]
   ]
-    .map(([k, v]) => `<div class="profile-chip"><span>${k}</span><strong>${v}</strong></div>`)
+    .map(([k, v]) => `<div class="profile-chip"><span style="opacity:0.7; margin-right:6px;">${k}</span><strong>${v}</strong></div>`)
     .join("");
 
   const bibleRows = [
@@ -36,7 +36,7 @@
   ];
 
   document.getElementById("bibleAttrs").innerHTML = bibleRows
-    .map(([title, body]) => `<div class="attr-row"><h4>${title}</h4><p>${body}</p></div>`)
+    .map(([title, body]) => `<div class="bible-attr"><strong>${title}</strong><span>${body}</span></div>`)
     .join("");
 
   // Relations
@@ -45,12 +45,15 @@
       const target = D.characters.find((c) => c.id === rel.target);
       if (!target) return "";
       return `
-      <a class="rel-link-card" href="character.html?id=${target.id}">
-        <div class="rel-avatar"><img src="${target.defaultImg3d}" alt="${target.name}" /></div>
-        <div>
-          <div style="font-weight:800; color:var(--navy); font-size:0.94rem;">${target.name} <span style="font-weight:600; color:var(--ink-light); font-size:0.8rem;">· ${target.enName}</span></div>
-          <div style="font-size:0.84rem; color:var(--ink-muted); word-break:keep-all;">${rel.label}</div>
+      <a class="rel-link-item" href="character.html?id=${target.id}">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img class="rel-avatar" src="${target.avatar || target.defaultImg3d}" alt="${target.name}" />
+          <div>
+            <div style="font-weight:800; color:var(--navy); font-size:0.92rem;">${target.name} <span style="font-weight:600; color:var(--ink-faint); font-size:0.78rem;">· ${target.enName}</span></div>
+            <div style="font-size:0.82rem; color:var(--ink-body); word-break:keep-all;">${rel.label}</div>
+          </div>
         </div>
+        <span style="color:var(--navy); font-weight:800;">→</span>
       </a>`;
     })
     .join("");
@@ -130,8 +133,8 @@
   document.getElementById("castRail").innerHTML = D.characters
     .map(
       (c) => `
-    <a class="rail-item ${c.id === char.id ? "active" : ""}" href="character.html?id=${c.id}">
-      <img src="${c.defaultImg3d}" alt="${c.name}" loading="lazy" />
+    <a class="cast-rail-item ${c.id === char.id ? "active" : ""}" href="character.html?id=${c.id}">
+      <img src="${c.avatar || c.defaultImg3d}" alt="${c.name}" loading="lazy" />
       <span>${c.name.split(" ")[0]}</span>
     </a>`
     )
