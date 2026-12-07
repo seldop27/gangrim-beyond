@@ -427,6 +427,7 @@ img {
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 2;
   width: 1280px;
   height: 720px;
   transform-origin: 0 0;
@@ -435,6 +436,36 @@ img {
   overflow: hidden;
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
+}
+
+/* 이전 슬라이드 방향성 퇴장 레이어 (하얀 깜빡임 방지 · 완료 즉시 DOM 비움) */
+.ppt-stage-ghost {
+  z-index: 4;
+  display: none;
+  pointer-events: none;
+}
+
+.ppt-stage-ghost.is-leaving {
+  display: block;
+  will-change: opacity;
+  animation: pptGhostOut 0.38s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.ppt-stage-ghost.is-leaving .ppt-ghost-inner {
+  width: 1280px;
+  height: 720px;
+  position: relative;
+  animation: pptGhostSlide 0.38s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes pptGhostOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes pptGhostSlide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--ghost-tx, -68px), 0, 0); }
 }
 
 /* PPT 1:1 Native Primitives */
@@ -474,20 +505,172 @@ img {
   overflow-wrap: break-word;
 }
 
-/* PPT 구획별 순차 등장 모션 (1회성 초경량 CSS 전환 · GPU 발열 없음) */
+/* PPT 구획별 방향성 순차 등장 모션 (좌→우 / 우→좌 명확한 흐름 · 초경량 1회성) */
 @keyframes pptBlockIn {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translate3d(var(--blk-tx, 72px), var(--blk-ty, 0px), 0);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .ppt-stage.is-animating .p-blk {
-  animation: pptBlockIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--blk-delay, 0ms) both;
+  animation: pptBlockIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--blk-delay, 0ms) both;
+}
+
+/* 안 B: 미세한 금빛 점선 프레임 + 우하단 클릭 힌트 칩 (지시된 요소에만 적용) */
+.ppt-hotspot {
+  position: absolute;
+  z-index: 12;
+  padding: 0;
+  background: transparent;
+  border: 1.5px dashed rgba(201, 162, 74, 0.76);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ppt-hotspot:hover,
+.ppt-hotspot:focus-visible {
+  border-style: solid;
+  border-color: #C9A24A;
+  background: rgba(255, 251, 240, 0.34);
+  box-shadow: 0 4px 16px rgba(201, 162, 74, 0.2);
+  outline: none;
+}
+
+.ppt-hotspot-chip {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(201, 162, 74, 0.16);
+  border: 1px solid rgba(201, 162, 74, 0.58);
+  color: #7A5915;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+  pointer-events: none;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ppt-hotspot:hover .ppt-hotspot-chip,
+.ppt-hotspot:focus-visible .ppt-hotspot-chip {
+  background: rgba(201, 162, 74, 0.3);
+  border-color: #C9A24A;
+  color: #523908;
+}
+
+/* 안 B 상세 팝업 모달 (다크 네이비 × 등불 골드 · 블러 0 · 초경량) */
+.ppt-detail-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 24px 26px 22px;
+  color: var(--ink);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+}
+
+.ppt-detail-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-bright);
+  font-size: 0.74rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.ppt-detail-tag:empty {
+  display: none;
+}
+
+.ppt-detail-title {
+  margin: 0 0 12px;
+  padding-right: 32px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.ppt-detail-media {
+  margin: 0 0 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0D1424;
+}
+
+.ppt-detail-media img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.ppt-detail-body {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: var(--ink-body);
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+.ppt-detail-body p {
+  margin: 0 0 8px;
+}
+
+.ppt-detail-body p:last-child {
+  margin-bottom: 0;
+}
+
+.ppt-detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ppt-detail-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.ppt-detail-btn:hover {
+  border-color: var(--accent-border);
+}
+
+.ppt-detail-btn.primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-bright);
+  font-weight: 600;
 }
 
 /* 스크롤 구획 1회성 순차 등장 */
@@ -506,8 +689,13 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ppt-stage.is-animating .p-blk {
+  .ppt-stage.is-animating .p-blk,
+  .ppt-stage-ghost.is-leaving,
+  .ppt-stage-ghost.is-leaving .ppt-ghost-inner {
     animation: none;
+  }
+  .ppt-stage-ghost.is-leaving {
+    display: none;
   }
   .reveal-item {
     opacity: 1;

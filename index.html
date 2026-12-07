@@ -74,6 +74,7 @@
         </button>
 
         <div class="ppt-frame" id="pptFrame">
+          <div class="ppt-stage ppt-stage-ghost" id="pptStageGhost" aria-hidden="true"></div>
           <div class="ppt-stage" id="pptStage"></div>
         </div>
 
@@ -102,7 +103,25 @@
     </div>
   </footer>
 
+  <!-- 안 B 클릭 요소 상세 팝업 모달 -->
+  <div class="modal-backdrop" id="pptDetailModal" role="dialog" aria-modal="true" aria-labelledby="pptDetailTitle">
+    <div class="ppt-detail-sheet">
+      <button type="button" class="pc-modal-close" id="pptDetailClose" aria-label="닫기">&times;</button>
+      <div class="ppt-detail-tag" id="pptDetailTag"></div>
+      <h3 class="ppt-detail-title" id="pptDetailTitle"></h3>
+      <div class="ppt-detail-media" id="pptDetailMedia" hidden>
+        <img id="pptDetailImg" src="" alt="" />
+      </div>
+      <div class="ppt-detail-body" id="pptDetailBody"></div>
+      <div class="ppt-detail-actions">
+        <button type="button" class="ppt-detail-btn" id="pptDetailCancel">닫기</button>
+        <button type="button" class="ppt-detail-btn primary" id="pptDetailCta" hidden></button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/ppt-slides.js"></script>
+  <script src="js/hotspots.js"></script>
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
   <script src="js/index.js"></script>
