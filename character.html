@@ -35,22 +35,9 @@
         <div class="compare-studio">
           <div class="stage-pills" id="stagePills" style="display:none;"></div>
 
-          <div class="compare-box" id="compareBox">
-            <span class="compare-tag left">2D 원화</span>
-            <span class="compare-tag right">3D 렌더</span>
-            <img id="img3d" src="" alt="3D 렌더" />
-            <div class="compare-overlay" id="compareOverlay">
-              <img id="img2d" src="" alt="2D 원화" />
-            </div>
-            <div class="compare-divider" id="compareDivider"></div>
-            <div class="compare-handle" id="compareHandle" aria-hidden="true">⇄</div>
-            <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="2D 원화와 3D 렌더 비교" />
-          </div>
-
-          <div class="compare-presets">
-            <button type="button" class="preset-btn" data-preset="100">2D 전체</button>
-            <button type="button" class="preset-btn active" data-preset="50">2D · 3D 비교</button>
-            <button type="button" class="preset-btn" data-preset="0">3D 전체</button>
+          <div class="char-stage-box" id="charStageBox" tabindex="0" aria-label="캐릭터 이미지">
+            <img class="char-img-2d" id="img2d" src="" alt="" />
+            <img class="char-img-3d" id="img3d" src="" alt="" />
           </div>
 
           <div class="stage-note-box" id="stageNoteBox" style="display:none;">
@@ -62,6 +49,7 @@
         <div class="bible-panel">
           <h1 class="bible-title" id="charName"></h1>
           <div class="bible-en" id="charEn"></div>
+          <blockquote class="bible-quote" id="charQuote"></blockquote>
           <p class="bible-tagline" id="charTagline"></p>
           <p class="bible-summary" id="charSummary"></p>
 

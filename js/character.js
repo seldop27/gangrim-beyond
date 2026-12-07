@@ -1,4 +1,4 @@
-// Character Bible Detail Page (character.html — 단일 캐릭터 + 설기·시루·절미 통합 지원)
+// Character Bible Detail Page (character.html — 호버/탭 3D 전환 · 캐치프레이즈 대사 · 삽살개 통합)
 (() => {
   const D = window.GANGRIM_DATA;
   if (!D) return;
@@ -13,44 +13,53 @@
 
   const char = D.characters.find((c) => c.id === lookupId) || D.characters[0];
 
+  const stageBox = document.getElementById("charStageBox");
   const img2d = document.getElementById("img2d");
   const img3d = document.getElementById("img3d");
-  const overlay = document.getElementById("compareOverlay");
-  const divider = document.getElementById("compareDivider");
-  const handle = document.getElementById("compareHandle");
-  const range = document.getElementById("compareRange");
+  const quoteEl = document.getElementById("charQuote");
   const stagePills = document.getElementById("stagePills");
   const stageNoteBox = document.getElementById("stageNoteBox");
   const stageNoteTitle = document.getElementById("stageNoteTitle");
   const stageNoteText = document.getElementById("stageNoteText");
 
-  function setSlider(pct) {
-    const clamped = Math.max(0, Math.min(100, Number(pct)));
-    overlay.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
-    divider.style.left = `${clamped}%`;
-    handle.style.left = `${clamped}%`;
-    range.value = clamped;
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.preset) === clamped);
+  // 터치 기기(모바일/태블릿)에서는 이미지를 가볍게 탭해 3D 모습 확인 (데스크톱은 CSS :hover 자동 전환)
+  if (stageBox) {
+    stageBox.addEventListener("click", () => {
+      if (window.matchMedia("(hover: none)").matches) {
+        stageBox.classList.toggle("is-3d");
+      }
+    });
+    stageBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        stageBox.classList.toggle("is-3d");
+      }
     });
   }
 
-  range.addEventListener("input", (e) => setSlider(e.target.value));
-  document.querySelectorAll("[data-preset]").forEach((btn) => {
-    btn.addEventListener("click", () => setSlider(btn.dataset.preset));
-  });
-
   function loadImages(src2d, src3d, altPrefix) {
+    if (stageBox) stageBox.classList.remove("is-3d");
     img2d.src = src2d;
-    img2d.alt = `${altPrefix} 2D 원화`;
+    img2d.alt = altPrefix;
     img3d.src = src3d;
-    img3d.alt = `${altPrefix} 3D 렌더`;
+    img3d.alt = altPrefix;
+  }
+
+  function setQuote(text) {
+    if (!quoteEl) return;
+    if (text) {
+      quoteEl.textContent = text;
+      quoteEl.style.display = "block";
+    } else {
+      quoteEl.style.display = "none";
+    }
   }
 
   function renderProfile(profileObj, relations) {
     document.title = `${profileObj.name} | 강림 캐릭터 바이블`;
     document.getElementById("charName").textContent = profileObj.name;
     document.getElementById("charEn").textContent = profileObj.enName;
+    setQuote(profileObj.quote);
     document.getElementById("charTagline").textContent = profileObj.tagline;
     document.getElementById("charSummary").textContent = profileObj.summary;
 
@@ -124,7 +133,7 @@
     const startMember = char.members.find((x) => x.id === initMemberId) || char.members[0];
     selectMember(startMember);
   } else if (char.stages && char.stages.length > 0) {
-    // 강림 3단계 모드
+    // 강림 3단계 모드 (단계별 성장 대사 함께 전환)
     renderProfile(char, char.relations);
     stagePills.style.display = "flex";
     stageNoteBox.style.display = "block";
@@ -140,6 +149,7 @@
         b.classList.toggle("active", b.dataset.stage === st.id)
       );
       loadImages(st.img2d, st.img3d, `${char.name} ${st.label}`);
+      if (st.quote) setQuote(st.quote);
       stageNoteTitle.textContent = `${st.label} — ${st.subtitle}`;
       stageNoteText.textContent = st.desc;
     };
@@ -156,8 +166,6 @@
     renderProfile(char, char.relations);
     loadImages(char.defaultImg2d, char.defaultImg3d, char.name);
   }
-
-  setSlider(50);
 
   document.getElementById("castRail").innerHTML = D.characters
     .map(

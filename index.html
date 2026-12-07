@@ -27,7 +27,7 @@
     </div>
   </header>
 
-  <!-- 구획 1: 시네마틱 히어로 (왼쪽 로고 · 자동재생 크로스페이드 · 시네마 그림자) -->
+  <!-- 구획 1: 시네마틱 히어로 (사이드 바 제거 · 왼쪽 상향 로고 · 자동재생 크로스페이드) -->
   <section class="hero" id="top">
     <div class="hero-backdrop-stack" id="heroBackdropStack" aria-hidden="true">
       <div class="hero-bg-slide active" style="background-image:url('assets/hero/scene-1.webp');"></div>
@@ -54,12 +54,9 @@
         <button type="button" class="hero-dot" aria-label="4"></button>
       </div>
     </div>
-
-    <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="이전 배경">‹</button>
-    <button type="button" class="hero-arrow next" id="heroNext" aria-label="다음 배경">›</button>
   </section>
 
-  <!-- 구획 2: 기말 발표 20장 (PPT v24 1:1 HTML/CSS/SVG) -->
+  <!-- 구획 2: 기말 발표 20장 (PPT v24 1:1 HTML/CSS/SVG · 사이드 넘김 바) -->
   <section class="slides-section" id="slides">
     <div class="container">
       <div class="slides-bar">
@@ -67,21 +64,27 @@
           <h2>발표 자료</h2>
           <span class="slide-counter" id="slideCounter">01 / 20</span>
         </div>
-        <div class="slides-controls">
-          <button type="button" class="ctrl-btn" id="slidePrevBtn">← 이전</button>
-          <button type="button" class="ctrl-btn" id="slideNextBtn">다음 →</button>
-          <button type="button" class="ctrl-btn" id="slideModeBtn">전체 펼치기</button>
-        </div>
       </div>
 
-      <div id="pptSingleWrap">
+      <div class="ppt-viewer-shell">
+        <button type="button" class="ppt-side-nav prev" id="slidePrevBtn" aria-label="이전 슬라이드">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
         <div class="ppt-frame" id="pptFrame">
           <div class="ppt-stage" id="pptStage"></div>
         </div>
-        <div class="slide-strip" id="slideStrip" aria-label="슬라이드 번호 선택"></div>
+
+        <button type="button" class="ppt-side-nav next" id="slideNextBtn" aria-label="다음 슬라이드">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
       </div>
 
-      <div class="slides-all-list" id="pptAllWrap" style="display:none;"></div>
+      <div class="slide-strip" id="slideStrip" aria-label="슬라이드 번호 선택"></div>
     </div>
   </section>
 

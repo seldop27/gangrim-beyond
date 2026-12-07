@@ -3,8 +3,6 @@
   // 1. Hero Background Autoplay Crossfade (순수 opacity 전환 · 백그라운드 탭 자동 정지)
   const heroSlides = document.querySelectorAll(".hero-bg-slide");
   const heroDots = document.querySelectorAll(".hero-dot");
-  const heroPrev = document.getElementById("heroPrev");
-  const heroNext = document.getElementById("heroNext");
   let heroIdx = 0;
   let heroTimer = null;
 
@@ -36,18 +34,6 @@
       startHeroAuto();
     })
   );
-  if (heroPrev) {
-    heroPrev.addEventListener("click", () => {
-      setHeroScene(heroIdx - 1);
-      startHeroAuto();
-    });
-  }
-  if (heroNext) {
-    heroNext.addEventListener("click", () => {
-      setHeroScene(heroIdx + 1);
-      startHeroAuto();
-    });
-  }
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopHeroAuto();
@@ -56,20 +42,16 @@
 
   startHeroAuto();
 
-  // 2. PPT v24 1:1 Native HTML Slide Viewer
+  // 2. PPT v24 1:1 Native HTML Slide Viewer (사이드 넘김 바 + 번호 바 + 키보드/스와이프)
   const slides = window.PPT_SLIDES || [];
   const frameEl = document.getElementById("pptFrame");
   const stageEl = document.getElementById("pptStage");
-  const singleWrap = document.getElementById("pptSingleWrap");
-  const allWrap = document.getElementById("pptAllWrap");
   const counterEl = document.getElementById("slideCounter");
   const prevBtn = document.getElementById("slidePrevBtn");
   const nextBtn = document.getElementById("slideNextBtn");
-  const modeBtn = document.getElementById("slideModeBtn");
   const stripEl = document.getElementById("slideStrip");
 
   let curIdx = 0;
-  let allMode = false;
 
   function parseHashSlide() {
     const m = window.location.hash.match(/^#s(\d{1,2})$/i);
@@ -79,22 +61,11 @@
     return null;
   }
 
-  function scaleStage(frame, stage) {
-    if (!frame || !stage) return;
-    const w = frame.clientWidth;
+  function scaleStage() {
+    if (!frameEl || !stageEl) return;
+    const w = frameEl.clientWidth;
     if (!w) return;
-    const scale = w / 1280;
-    stage.style.transform = `scale(${scale})`;
-  }
-
-  function scaleAllVisible() {
-    if (!allMode) {
-      scaleStage(frameEl, stageEl);
-    } else if (allWrap) {
-      allWrap.querySelectorAll(".ppt-frame").forEach((fr) => {
-        scaleStage(fr, fr.querySelector(".ppt-stage"));
-      });
-    }
+    stageEl.style.transform = `scale(${w / 1280})`;
   }
 
   function renderSlide(idx, updateHash) {
@@ -102,7 +73,7 @@
     curIdx = Math.max(0, Math.min(slides.length - 1, idx));
     const s = slides[curIdx];
     stageEl.innerHTML = s.html;
-    scaleStage(frameEl, stageEl);
+    scaleStage();
 
     if (counterEl) {
       counterEl.textContent = `${String(s.num).padStart(2, "0")} / ${slides.length}`;
@@ -121,38 +92,6 @@
     }
   }
 
-  function toggleAllMode() {
-    allMode = !allMode;
-    if (modeBtn) {
-      modeBtn.classList.toggle("active", allMode);
-      modeBtn.textContent = allMode ? "한 장씩 보기" : "전체 펼치기";
-    }
-    if (singleWrap) singleWrap.style.display = allMode ? "none" : "block";
-    if (allWrap) {
-      allWrap.style.display = allMode ? "flex" : "none";
-      if (allMode && !allWrap.dataset.built) {
-        allWrap.innerHTML = slides
-          .map(
-            (s) => `
-          <div class="slide-all-item" id="all-s${String(s.num).padStart(2, "0")}">
-            <div class="slide-all-tag">${String(s.num).padStart(2, "0")} / ${slides.length}</div>
-            <div class="ppt-frame">
-              <div class="ppt-stage">${s.html}</div>
-            </div>
-          </div>`
-          )
-          .join("");
-        allWrap.dataset.built = "1";
-      } else if (!allMode && allWrap.dataset.built) {
-        allWrap.innerHTML = "";
-        delete allWrap.dataset.built;
-      }
-    }
-    if (prevBtn) prevBtn.style.display = allMode ? "none" : "";
-    if (nextBtn) nextBtn.style.display = allMode ? "none" : "";
-    scaleAllVisible();
-  }
-
   if (slides.length && stripEl) {
     stripEl.innerHTML = slides
       .map(
@@ -162,7 +101,6 @@
       .join("");
     stripEl.querySelectorAll(".slide-num-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (allMode) toggleAllMode();
         renderSlide(Number(btn.dataset.idx), true);
       });
     });
@@ -170,10 +108,9 @@
 
   if (prevBtn) prevBtn.addEventListener("click", () => renderSlide(curIdx - 1, true));
   if (nextBtn) nextBtn.addEventListener("click", () => renderSlide(curIdx + 1, true));
-  if (modeBtn) modeBtn.addEventListener("click", toggleAllMode);
 
   document.addEventListener("keydown", (e) => {
-    if (allMode || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
     if (e.key === "ArrowLeft") renderSlide(curIdx - 1, true);
     if (e.key === "ArrowRight") renderSlide(curIdx + 1, true);
   });
@@ -208,7 +145,7 @@
   let resizeTimer = null;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(scaleAllVisible, 40);
+    resizeTimer = setTimeout(scaleStage, 40);
   });
 
   const initFromHash = parseHashSlide();
@@ -218,7 +155,7 @@
     if (sec) sec.scrollIntoView();
   }
 
-  // 3. Character Bible Boxes Only (7개 — 설기·시루·절미 통합, 부가 설명·배지 0개)
+  // 3. Character Bible Boxes Only (7개 — 설기·시루·절미 통합)
   const castGrid = document.getElementById("castGrid");
   const chars = (window.GANGRIM_DATA && window.GANGRIM_DATA.characters) || [];
   if (castGrid && chars.length) {
