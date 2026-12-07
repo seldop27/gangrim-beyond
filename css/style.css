@@ -474,6 +474,48 @@ img {
   overflow-wrap: break-word;
 }
 
+/* PPT 구획별 순차 등장 모션 (1회성 초경량 CSS 전환 · GPU 발열 없음) */
+@keyframes pptBlockIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ppt-stage.is-animating .p-blk {
+  animation: pptBlockIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--blk-delay, 0ms) both;
+}
+
+/* 스크롤 구획 1회성 순차 등장 */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms),
+              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms),
+              border-color 0.16s ease,
+              background 0.16s ease;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ppt-stage.is-animating .p-blk {
+    animation: none;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+}
+
 /* Slide Number Strip (1 ~ 20) */
 .slide-strip {
   margin-top: 16px;
@@ -515,7 +557,7 @@ img {
 }
 
 /* ==========================================================================
-   SECTION 3: CHARACTER BIBLE BOXES ONLY (7개 · 4+3 중앙 정렬)
+   SECTION 3: CHARACTER BIBLE BOXES ONLY (6개 · 3×2 대칭 정렬)
    ========================================================================== */
 .cast-section {
   background: var(--bg-elevated);
@@ -542,8 +584,8 @@ img {
 }
 
 .cast-box {
-  flex: 0 1 calc((100% - 54px) / 4);
-  min-width: 220px;
+  flex: 0 1 calc((100% - 36px) / 3);
+  min-width: 240px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -569,6 +611,11 @@ img {
   padding: 18px 14px 4px;
   background: radial-gradient(ellipse 80% 72% at 50% 54%, #1D283D 0%, #131B2B 74%, #101726 100%);
   overflow: hidden;
+}
+
+.cast-box-visual.is-duo {
+  align-items: flex-end;
+  padding: 14px 12px 4px;
 }
 
 .cast-box-visual.is-trio {
@@ -678,23 +725,35 @@ img {
   font-weight: 600;
 }
 
-/* 흰 바탕 제거 → 어두운 스튜디오 비네팅 위에 투명 누끼 배치 · 호버/탭 시 3D 전환 */
+/* 아카이브 화이트 아트보드: 다크 UI와 자연스럽게 녹아드는 매트 프레임 · 호버/탭 시 3D 전환 */
 .char-stage-box {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: radial-gradient(ellipse 74% 68% at 50% 48%, #202D44 0%, #131C2D 68%, #0E1525 100%);
-  border: 1px solid var(--border);
+  background: #FFFFFF;
+  border: 1px solid rgba(223, 185, 119, 0.28);
   border-radius: 8px;
+  box-shadow: inset 0 0 28px rgba(11, 17, 30, 0.08), 0 8px 24px rgba(0, 0, 0, 0.34);
   overflow: hidden;
   user-select: none;
   cursor: pointer;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.char-stage-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 6px rgba(15, 23, 42, 0.035), inset 0 -22px 32px rgba(15, 23, 42, 0.06);
+  z-index: 2;
 }
 
 .char-stage-box:hover,
 .char-stage-box.is-3d {
-  border-color: var(--accent-border);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 28px rgba(11, 17, 30, 0.06), 0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
 .char-stage-box img {
@@ -702,7 +761,7 @@ img {
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 14px;
+  padding: 10px;
   object-fit: contain;
   pointer-events: none;
   transition: opacity 0.28s ease;
@@ -773,18 +832,14 @@ img {
   color: var(--ink-muted);
 }
 
-/* 캐릭터 대표 캐치프레이즈 대사 */
+/* 캐릭터 대표 대사 (인용문 박스 없이 직선 따옴표로 깔끔하게 표시) */
 .bible-quote {
-  margin: 16px 0 14px;
-  padding: 12px 16px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  background: var(--accent-soft);
-  color: #F4EBD9;
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  margin: 14px 0 12px;
+  color: var(--accent-bright);
+  font-size: 1.03rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
   word-break: keep-all;
 }
 
@@ -913,8 +968,8 @@ img {
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: #F5F2EB;
+  border: 1.5px solid rgba(223, 185, 119, 0.34);
   flex-shrink: 0;
 }
 
@@ -929,7 +984,7 @@ img {
 .cast-rail-grid {
   margin-top: 14px;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -953,8 +1008,8 @@ img {
   height: 48px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+  background: #F5F2EB;
+  border: 1.5px solid rgba(223, 185, 119, 0.34);
 }
 
 .cast-rail-item:hover {
@@ -1231,7 +1286,6 @@ img {
   }
   .bible-quote {
     font-size: 0.94rem;
-    padding: 10px 13px;
   }
   .bible-attr {
     grid-template-columns: 1fr;
@@ -1242,7 +1296,7 @@ img {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .nav-links {
     display: none;
   }

@@ -1,4 +1,4 @@
-// Character Bible Detail Page (character.html — 호버/탭 3D 전환 · 캐치프레이즈 대사 · 삽살개 통합)
+// Character Bible Detail Page (character.html — 화이트 아트보드 호버 3D · 대사 · 가택신/삽살개 통합)
 (() => {
   const D = window.GANGRIM_DATA;
   if (!D) return;
@@ -6,12 +6,19 @@
   const params = new URLSearchParams(window.location.search);
   const rawId = params.get("id") || "gangrim";
 
-  // 기존 개별 삽살개 URL(?id=seolgi|siru|jeolmi)도 통합 페이지의 해당 탭으로 매핑
-  const trioMemberIds = ["seolgi", "siru", "jeolmi"];
-  const initMemberId = trioMemberIds.includes(rawId) ? rawId : params.get("member") || "seolgi";
-  const lookupId = trioMemberIds.includes(rawId) ? "sapsal" : rawId;
-
-  const char = D.characters.find((c) => c.id === lookupId) || D.characters[0];
+  // 통합 그룹 멤버 ID(?id=gangsuk|gangsik|seolgi|siru|jeolmi) → 해당 그룹 페이지 + 멤버 탭 자동 매핑
+  let char = D.characters.find((c) => c.id === rawId);
+  let initMemberId = params.get("member") || null;
+  if (!char) {
+    for (const c of D.characters) {
+      if (c.members && c.members.some((m) => m.id === rawId)) {
+        char = c;
+        initMemberId = rawId;
+        break;
+      }
+    }
+  }
+  if (!char) char = D.characters[0];
 
   const stageBox = document.getElementById("charStageBox");
   const img2d = document.getElementById("img2d");
@@ -106,7 +113,7 @@
   }
 
   if (char.members && char.members.length > 0) {
-    // 설기 · 시루 · 절미 통합 모드
+    // 가택신 부부 · 삽살개 삼형제 통합 모드
     stagePills.style.display = "flex";
     stageNoteBox.style.display = "block";
     stagePills.innerHTML = char.members
@@ -120,7 +127,7 @@
       loadImages(m.img2d, m.img3d, m.name);
       stageNoteTitle.textContent = `${m.label} — ${m.subtitle}`;
       stageNoteText.textContent = m.desc;
-      renderProfile(m, char.relations);
+      renderProfile(m, m.relations || char.relations);
     };
 
     stagePills.querySelectorAll(".stage-pill").forEach((btn) => {
@@ -130,10 +137,10 @@
       });
     });
 
-    const startMember = char.members.find((x) => x.id === initMemberId) || char.members[0];
+    const startMember = (initMemberId && char.members.find((x) => x.id === initMemberId)) || char.members[0];
     selectMember(startMember);
   } else if (char.stages && char.stages.length > 0) {
-    // 강림 3단계 모드 (단계별 성장 대사 함께 전환)
+    // 강림 3단계 모드 (대사는 1·2·3단계 모두 고정)
     renderProfile(char, char.relations);
     stagePills.style.display = "flex";
     stageNoteBox.style.display = "block";
@@ -149,7 +156,6 @@
         b.classList.toggle("active", b.dataset.stage === st.id)
       );
       loadImages(st.img2d, st.img3d, `${char.name} ${st.label}`);
-      if (st.quote) setQuote(st.quote);
       stageNoteTitle.textContent = `${st.label} — ${st.subtitle}`;
       stageNoteText.textContent = st.desc;
     };
