@@ -1,5 +1,5 @@
 /* ==========================================================================
-   강림: 저승으로 가는 길 — 초경량 · 단일 폰트(Paperlogy) 스타일시트
+   강림: 저승으로 가는 길 — 차분한 심야 먹빛 톤 · 초경량 · 단일 폰트(Paperlogy)
    - backdrop-filter / filter / 무한 @keyframes 전면 배제 (저발열·고반응성)
    - 한글·영어·슬라이드 전체 Paperlogy 단일 패밀리 통일
    ========================================================================== */
@@ -47,18 +47,18 @@
 
 :root {
   --font: 'Paperlogy', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-  --midnight: #07112B;
-  --navy: #001C64;
-  --navy-soft: #14327A;
-  --crimson: #B23A48;
-  --gold: #C9A24A;
-  --gold-light: #F0DFB4;
-  --bg: #FFFFFF;
-  --bg-soft: #F4F6FA;
-  --border: #E2E7F0;
-  --ink: #1B2230;
-  --ink-body: #3A4654;
-  --ink-muted: #667285;
+  --bg-base: #0B111E;
+  --bg-elevated: #111827;
+  --bg-card: #161F30;
+  --bg-card-hover: #1B263B;
+  --border: rgba(203, 213, 225, 0.12);
+  --border-strong: rgba(203, 213, 225, 0.24);
+  --ink: #E2E8F0;
+  --ink-body: #B4C0D0;
+  --ink-muted: #7C8B9E;
+  --accent: #90A8C6;
+  --accent-bg: #24344F;
+  --gold-muted: #BFA878;
   --header-h: 56px;
 }
 
@@ -71,6 +71,7 @@ html {
   font-family: var(--font);
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+  background: var(--bg-base);
 }
 
 body {
@@ -79,7 +80,7 @@ body {
   font-weight: 400;
   font-synthesis: none;
   color: var(--ink);
-  background: var(--bg);
+  background: var(--bg-base);
   line-height: 1.55;
   overflow-x: hidden;
 }
@@ -102,20 +103,20 @@ img {
   width: 100%;
   max-width: 1160px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 /* ==========================================================================
-   HEADER (고정 단색 · 블러 0 · PC로 보기 버튼 딱 1개)
+   HEADER (차분한 단색 · 블러 0 · PC로 보기 버튼 1개)
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: var(--midnight);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  background: #090E19;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
 }
 
 .nav-inner {
@@ -127,10 +128,10 @@ img {
 }
 
 .brand-link {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.94rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: #FFFFFF;
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -141,19 +142,18 @@ img {
 }
 
 .nav-links a {
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--ink-muted);
   padding: 6px 2px;
   transition: color 0.15s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: #FFFFFF;
+  color: var(--ink);
 }
 
-/* 단정하고 작은 PC로 보기 버튼 (전역 1개) */
 .pc-btn {
   display: inline-flex;
   align-items: center;
@@ -161,19 +161,20 @@ img {
   height: 30px;
   padding: 0 11px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-body);
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .pc-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(203, 213, 225, 0.36);
+  color: var(--ink);
 }
 
 .pc-btn svg {
@@ -183,7 +184,7 @@ img {
 }
 
 /* ==========================================================================
-   SECTION 1: HERO (극도의 미니멀 — 로고 + 재정렬 한글 제목 + 점 4개)
+   SECTION 1: CINEMA HERO (왼쪽 로고 · 자동재생 크로스페이드 · 시네마 비네팅 그림자)
    ========================================================================== */
 .hero {
   position: relative;
@@ -191,143 +192,155 @@ img {
   height: calc(100vh - var(--header-h));
   min-height: 500px;
   max-height: 820px;
-  background: var(--midnight);
+  background: var(--bg-base);
   overflow: hidden;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.hero-bg-img {
+.hero-backdrop-stack {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  user-select: none;
-  pointer-events: none;
+  z-index: 0;
 }
 
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 42%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.hero-bg-slide.active {
+  opacity: 1;
+}
+
+/* 시네마틱 좌하단 비네팅 & 바닥 자연 연결 그림자 */
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(7, 17, 43, 0.24) 0%,
-    rgba(7, 17, 43, 0.36) 52%,
-    rgba(7, 17, 43, 0.74) 100%
-  );
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 82% 66% at 22% 66%, rgba(8, 13, 24, 0.78) 0%, rgba(8, 13, 24, 0.36) 54%, rgba(6, 10, 20, 0.52) 100%),
+    linear-gradient(180deg, rgba(6, 10, 20, 0.54) 0%, rgba(11, 17, 30, 0.14) 38%, rgba(11, 17, 30, 0.84) 84%, var(--bg-base) 100%);
   pointer-events: none;
 }
 
-.hero-center {
+.hero-content {
   position: relative;
   z-index: 2;
   display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 40px;
+  padding-bottom: 52px;
+}
+
+.hero-brand-block {
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 0 24px;
-  margin-top: -12px;
+  align-items: flex-start;
+  text-align: left;
+  max-width: min(460px, 82vw);
 }
 
 .hero-logo {
-  width: min(560px, 82vw);
+  width: 100%;
   height: auto;
+  margin-left: -10px;
   user-select: none;
 }
 
+/* 배경과 차분하게 어우러지는 은은한 달빛 백색 + 안개 은빛 조합 */
 .hero-title-ko {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   display: flex;
   align-items: baseline;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+  gap: 8px;
+  font-size: clamp(1.22rem, 2.2vw, 1.72rem);
   line-height: 1.25;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 12px rgba(4, 10, 26, 0.65);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 14px rgba(5, 9, 18, 0.85);
 }
 
 .hero-title-main {
   font-weight: 700;
-  color: #FFFFFF;
+  color: #E6EDF5;
 }
 
 .hero-title-sep {
   font-weight: 300;
-  color: var(--gold-light);
-  opacity: 0.75;
+  color: rgba(182, 198, 218, 0.5);
 }
 
 .hero-title-sub {
-  font-weight: 500;
-  color: var(--gold-light);
+  font-weight: 400;
+  color: #B6C5D6;
 }
 
-/* 배경 전환 — 설명 텍스트 0, 미니멀 화살표 & 점 4개 */
 .hero-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 3;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(7, 17, 43, 0.42);
-  color: #FFFFFF;
-  font-size: 1.2rem;
+  border: 1px solid rgba(226, 232, 240, 0.2);
+  background: rgba(9, 14, 25, 0.44);
+  color: rgba(226, 232, 240, 0.86);
+  font-size: 1.15rem;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .hero-arrow:hover {
-  background: rgba(7, 17, 43, 0.72);
+  background: rgba(9, 14, 25, 0.78);
+  color: #FFFFFF;
 }
 
-.hero-arrow.prev { left: 18px; }
-.hero-arrow.next { right: 18px; }
+.hero-arrow.prev { left: 16px; }
+.hero-arrow.next { right: 16px; }
 
 .hero-dots {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  padding-bottom: 6px;
+  flex-shrink: 0;
 }
 
 .hero-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(226, 232, 240, 0.32);
   cursor: pointer;
-  transition: width 0.18s ease, background 0.18s ease;
+  transition: width 0.2s ease, background 0.2s ease;
 }
 
 .hero-dot.active {
-  width: 24px;
-  background: var(--gold-light);
+  width: 22px;
+  background: rgba(214, 224, 236, 0.85);
 }
 
 /* ==========================================================================
-   SECTION 2: PPT v24 1:1 HTML SLIDE VIEWER (첫 화면 바로 아래 구획)
+   SECTION 2: PPT v24 1:1 HTML SLIDE VIEWER (차분한 극장형 프레임)
    ========================================================================== */
 .slides-section {
-  background: var(--bg-soft);
-  padding: 48px 0 56px;
+  background: var(--bg-base);
+  padding: 44px 0 60px;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: var(--header-h);
 }
@@ -349,15 +362,15 @@ img {
 
 .slides-heading h2 {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--navy);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink);
   letter-spacing: -0.02em;
 }
 
 .slide-counter {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 500;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -369,44 +382,45 @@ img {
 }
 
 .ctrl-btn {
-  height: 34px;
+  height: 33px;
   padding: 0 13px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: #FFFFFF;
-  color: var(--ink);
-  font-size: 0.84rem;
-  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-body);
+  font-size: 0.82rem;
+  font-weight: 500;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
 .ctrl-btn:hover:not(:disabled) {
-  border-color: var(--navy);
-  color: var(--navy);
+  background: var(--bg-card-hover);
+  border-color: rgba(203, 213, 225, 0.36);
+  color: var(--ink);
 }
 
 .ctrl-btn:disabled {
-  opacity: 0.38;
+  opacity: 0.32;
   cursor: default;
 }
 
 .ctrl-btn.active {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #FFFFFF;
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
-/* 16:9 1:1 PPT Stage Container */
+/* 16:9 1:1 PPT Stage Container (내부는 v24 PPT 원본 컬러 100% 유지) */
 .ppt-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #FFFFFF;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid #D8DFEC;
-  box-shadow: 0 8px 24px rgba(7, 17, 43, 0.08);
+  border: 1px solid rgba(203, 213, 225, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
   touch-action: pan-y;
 }
 
@@ -418,6 +432,7 @@ img {
   height: 720px;
   transform-origin: 0 0;
   background: #FFFFFF;
+  color: #222222;
   overflow: hidden;
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
@@ -474,27 +489,28 @@ img {
 .slide-num-btn {
   flex: 0 0 auto;
   min-width: 36px;
-  height: 30px;
+  height: 29px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: 5px;
   border: 1px solid var(--border);
-  background: #FFFFFF;
+  background: var(--bg-elevated);
   color: var(--ink-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .slide-num-btn:hover {
-  border-color: var(--navy);
-  color: var(--navy);
+  border-color: var(--border-strong);
+  color: var(--ink);
 }
 
 .slide-num-btn.active {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #FFFFFF;
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 /* All-Slides Scroll Mode (Optional Toggle) */
@@ -512,46 +528,50 @@ img {
 
 .slide-all-tag {
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   SECTION 3: CHARACTER BIBLE BOXES ONLY (설명·배지·짝짓기 0개)
+   SECTION 3: CHARACTER BIBLE BOXES ONLY (7개 · 4+3 중앙 정렬 · 차분한 먹빛)
    ========================================================================== */
 .cast-section {
-  background: #FFFFFF;
-  padding: 56px 0 72px;
+  background: var(--bg-elevated);
+  padding: 56px 0 76px;
   scroll-margin-top: var(--header-h);
 }
 
 .cast-heading {
   margin: 0 0 24px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--navy);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink);
   letter-spacing: -0.02em;
 }
 
 .cast-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 18px;
 }
 
 .cast-box {
+  flex: 0 1 calc((100% - 54px) / 4);
+  min-width: 220px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: var(--bg-soft);
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
 }
 
 .cast-box:hover {
-  border-color: var(--navy);
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
   transform: translateY(-2px);
 }
 
@@ -561,9 +581,14 @@ img {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 16px 14px 0;
-  background: linear-gradient(180deg, #EEF2F9 0%, #E3E9F5 100%);
+  padding: 18px 14px 0;
+  background: linear-gradient(180deg, #1A2436 0%, #131B2A 100%);
   overflow: hidden;
+}
+
+.cast-box-visual.is-trio {
+  align-items: center;
+  padding: 14px 12px;
 }
 
 .cast-box-visual img {
@@ -576,60 +601,62 @@ img {
 
 .cast-box-name {
   width: 100%;
-  padding: 14px 16px;
-  background: #FFFFFF;
+  padding: 13px 15px;
+  background: var(--bg-card);
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .cast-box-arrow {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--ink-muted);
+  transition: color 0.15s ease;
 }
 
 .cast-box:hover .cast-box-arrow {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 /* ==========================================================================
-   CHARACTER BIBLE DETAIL PAGE (character.html)
+   CHARACTER BIBLE DETAIL PAGE (character.html — 차분한 다크 스튜디오)
    ========================================================================== */
 .char-main {
-  padding: 28px 0 64px;
-  background: var(--bg-soft);
-  min-height: calc(100vh - var(--header-h) - 64px);
+  padding: 28px 0 68px;
+  background: var(--bg-base);
+  min-height: calc(100vh - var(--header-h) - 60px);
 }
 
 .breadcrumb {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--navy);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-muted);
   margin-bottom: 20px;
+  transition: color 0.15s ease;
 }
 
 .breadcrumb:hover {
-  text-decoration: underline;
+  color: var(--ink);
 }
 
 .char-detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 24px;
   align-items: start;
 }
 
 .compare-studio {
-  background: #FFFFFF;
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 16px;
 }
 
@@ -643,26 +670,32 @@ img {
 .stage-pill {
   flex: 1 1 auto;
   padding: 7px 10px;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px solid var(--border);
-  background: var(--bg-soft);
+  background: var(--bg-elevated);
   color: var(--ink-body);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.stage-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
 }
 
 .stage-pill.active {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #FFFFFF;
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 .compare-box {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: #FFFFFF;
+  background: #F6F7F9;
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -690,7 +723,7 @@ img {
   bottom: 0;
   left: 50%;
   width: 2px;
-  background: var(--navy);
+  background: #24344F;
   pointer-events: none;
 }
 
@@ -699,13 +732,14 @@ img {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--navy);
-  color: #FFFFFF;
-  font-size: 0.85rem;
-  font-weight: 700;
+  background: #1B263B;
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  color: #E2E8F0;
+  font-size: 0.82rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -728,10 +762,10 @@ img {
   z-index: 3;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(7, 17, 43, 0.78);
-  color: #FFFFFF;
+  background: rgba(11, 17, 30, 0.78);
+  color: #E2E8F0;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 500;
   pointer-events: none;
 }
 
@@ -749,69 +783,70 @@ img {
   padding: 7px 6px;
   border-radius: 6px;
   border: 1px solid var(--border);
-  background: #FFFFFF;
+  background: var(--bg-elevated);
   color: var(--ink-body);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .preset-btn.active {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #FFFFFF;
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 .stage-note-box {
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 8px;
-  background: var(--bg-soft);
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   font-size: 0.84rem;
   color: var(--ink-body);
+  word-break: keep-all;
 }
 
 .stage-note-box strong {
   display: block;
   margin-bottom: 4px;
-  color: var(--navy);
-  font-weight: 700;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .bible-panel {
-  background: #FFFFFF;
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 28px;
 }
 
 .bible-title {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   letter-spacing: -0.02em;
 }
 
 .bible-en {
   margin-top: 2px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 400;
   color: var(--ink-muted);
 }
 
 .bible-tagline {
   margin: 14px 0 8px;
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--ink);
+  color: #D2DCE8;
   word-break: keep-all;
 }
 
 .bible-summary {
   margin: 0 0 20px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--ink-body);
   line-height: 1.65;
   word-break: keep-all;
@@ -826,10 +861,10 @@ img {
 
 .profile-chip {
   padding: 6px 11px;
-  border-radius: 7px;
-  background: var(--bg-soft);
+  border-radius: 6px;
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   color: var(--ink);
 }
 
@@ -840,14 +875,14 @@ img {
 
 .bible-subhead {
   margin: 0 0 12px;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--navy);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .bible-attrs {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 24px;
 }
 
@@ -856,16 +891,17 @@ img {
   grid-template-columns: 112px 1fr;
   gap: 12px;
   padding: 10px 14px;
-  border-radius: 8px;
-  background: var(--bg-soft);
-  font-size: 0.86rem;
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
   line-height: 1.55;
   word-break: keep-all;
 }
 
 .bible-attr strong {
-  color: var(--navy);
-  font-weight: 700;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .bible-attr span {
@@ -883,13 +919,32 @@ img {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 7px;
   border: 1px solid var(--border);
-  background: #FFFFFF;
+  background: var(--bg-elevated);
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .rel-link-item:hover {
-  border-color: var(--navy);
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.rel-name {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.rel-desc {
+  font-size: 0.81rem;
+  color: var(--ink-body);
+  word-break: keep-all;
+}
+
+.rel-arrow {
+  color: var(--ink-muted);
+  font-weight: 600;
 }
 
 .rel-avatar {
@@ -897,22 +952,23 @@ img {
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--bg-soft);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   flex-shrink: 0;
 }
 
 .cast-rail {
-  margin-top: 28px;
-  background: #FFFFFF;
+  margin-top: 24px;
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 20px;
 }
 
 .cast-rail-grid {
   margin-top: 14px;
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -921,13 +977,14 @@ img {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 8px 6px;
+  padding: 9px 6px;
   border-radius: 8px;
   border: 1px solid transparent;
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink-body);
+  font-weight: 500;
+  color: var(--ink-muted);
   text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
 .cast-rail-item img {
@@ -935,24 +992,26 @@ img {
   height: 48px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--bg-soft);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
 }
 
 .cast-rail-item.active,
 .cast-rail-item:hover {
-  border-color: var(--navy);
-  background: var(--bg-soft);
-  color: var(--navy);
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
 }
 
 /* ==========================================================================
    FOOTER
    ========================================================================== */
 .site-footer {
-  background: var(--midnight);
-  color: rgba(255, 255, 255, 0.7);
+  background: #090E19;
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
   padding: 20px 0;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .footer-inner {
@@ -964,13 +1023,13 @@ img {
 }
 
 /* ==========================================================================
-   PC BRIDGE MODAL & TOAST (블러 0 · 초경량)
+   PC BRIDGE MODAL & TOAST (차분한 다크 모달 · 블러 0 · 초경량)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(7, 17, 43, 0.68);
+  background: rgba(5, 9, 18, 0.78);
   display: none;
   align-items: center;
   justify-content: center;
@@ -985,7 +1044,8 @@ img {
   position: relative;
   width: 100%;
   max-width: 420px;
-  background: #FFFFFF;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 24px;
   color: var(--ink);
@@ -997,39 +1057,39 @@ img {
   right: 14px;
   width: 30px;
   height: 30px;
-  border: none;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--bg-soft);
-  color: var(--ink);
-  font-size: 1.15rem;
+  background: var(--bg-elevated);
+  color: var(--ink-body);
+  font-size: 1.1rem;
   cursor: pointer;
 }
 
 .pc-modal-sheet h3 {
   margin: 0 0 6px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--navy);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .pc-modal-sub {
   margin: 0 0 14px;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--ink-muted);
   word-break: keep-all;
 }
 
 .pc-url-box {
   padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--bg-soft);
+  border-radius: 7px;
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   margin-bottom: 12px;
 }
 
 .pc-url-text {
   font-size: 0.78rem;
-  color: var(--navy);
+  color: var(--accent);
   word-break: break-all;
 }
 
@@ -1045,19 +1105,19 @@ img {
   align-items: center;
   justify-content: center;
   height: 40px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: #FFFFFF;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
   color: var(--ink);
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .pc-action-btn.primary {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #FFFFFF;
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 .pc-qr-row {
@@ -1066,16 +1126,18 @@ img {
   gap: 14px;
   padding: 12px;
   border-radius: 8px;
-  background: var(--bg-soft);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
   font-size: 0.8rem;
   color: var(--ink-body);
 }
 
 .pc-qr-row img {
-  width: 84px;
-  height: 84px;
+  width: 82px;
+  height: 82px;
   border-radius: 6px;
   background: #FFFFFF;
+  padding: 3px;
   flex-shrink: 0;
 }
 
@@ -1087,9 +1149,10 @@ img {
   z-index: 120;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--midnight);
-  color: #FFFFFF;
-  font-size: 0.84rem;
+  background: #1B263B;
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 0.82rem;
   font-weight: 500;
   opacity: 0;
   pointer-events: none;
@@ -1104,11 +1167,15 @@ img {
    RESPONSIVE (모바일 최적화)
    ========================================================================== */
 @media (max-width: 960px) {
+  .cast-box {
+    flex: 0 1 calc((100% - 36px) / 3);
+    min-width: 200px;
+  }
   .char-detail-grid {
     grid-template-columns: 1fr;
   }
   .cast-rail-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1132,29 +1199,44 @@ img {
   }
   .hero {
     height: 68svh;
-    min-height: 400px;
+    min-height: 410px;
     max-height: 580px;
   }
+  .hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 32px;
+  }
+  .hero-brand-block {
+    max-width: min(330px, 84vw);
+  }
+  .hero-logo {
+    margin-left: -6px;
+  }
   .hero-arrow {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     font-size: 1rem;
   }
-  .hero-arrow.prev { left: 10px; }
-  .hero-arrow.next { right: 10px; }
+  .hero-arrow.prev { left: 8px; }
+  .hero-arrow.next { right: 8px; }
   .slides-section {
-    padding: 32px 0 40px;
+    padding: 32px 0 42px;
   }
   .cast-section {
     padding: 40px 0 56px;
   }
   .cast-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+  .cast-box {
+    flex: 0 1 calc((100% - 12px) / 2);
+    min-width: 0;
   }
   .cast-box-name {
     padding: 11px 12px;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
   }
   .bible-panel {
     padding: 18px;
@@ -1168,7 +1250,7 @@ img {
   }
 }
 
-@media (max-width: 460px) {
+@media (max-width: 480px) {
   .nav-links {
     display: none;
   }

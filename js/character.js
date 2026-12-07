@@ -1,67 +1,28 @@
-// Character Bible Detail Page (character.html)
+// Character Bible Detail Page (character.html — 단일 캐릭터 + 설기·시루·절미 통합 지원)
 (() => {
   const D = window.GANGRIM_DATA;
   if (!D) return;
 
   const params = new URLSearchParams(window.location.search);
-  const charId = params.get("id") || "gangrim";
-  const char = D.characters.find((c) => c.id === charId) || D.characters[0];
+  const rawId = params.get("id") || "gangrim";
 
-  document.title = `${char.name} | 강림 캐릭터 바이블`;
+  // 기존 개별 삽살개 URL(?id=seolgi|siru|jeolmi)도 통합 페이지의 해당 탭으로 매핑
+  const trioMemberIds = ["seolgi", "siru", "jeolmi"];
+  const initMemberId = trioMemberIds.includes(rawId) ? rawId : params.get("member") || "seolgi";
+  const lookupId = trioMemberIds.includes(rawId) ? "sapsal" : rawId;
 
-  document.getElementById("charName").textContent = char.name;
-  document.getElementById("charEn").textContent = char.enName;
-  document.getElementById("charTagline").textContent = char.tagline;
-  document.getElementById("charSummary").textContent = char.summary;
+  const char = D.characters.find((c) => c.id === lookupId) || D.characters[0];
 
-  document.getElementById("profileChips").innerHTML = [
-    ["역할", char.role],
-    ["원전 모티프", char.motif],
-    ["나이 · 성별", `${char.age} · ${char.gender}`],
-    ["상징 소품", char.symbol]
-  ]
-    .map(([k, v]) => `<div class="profile-chip"><span>${k}</span><strong>${v}</strong></div>`)
-    .join("");
-
-  const bibleRows = [
-    ["정체성", char.bible.identity],
-    ["핵심 욕구", char.bible.desire],
-    ["결핍 · 취약점", char.bible.flaw],
-    ["내적 갈등", char.bible.conflict],
-    ["변화 요인", char.bible.turningPoint],
-    ["특기 · 능력", char.bible.ability],
-    ["목소리 · 말투", char.bible.voice]
-  ];
-
-  document.getElementById("bibleAttrs").innerHTML = bibleRows
-    .map(([title, body]) => `<div class="bible-attr"><strong>${title}</strong><span>${body}</span></div>`)
-    .join("");
-
-  document.getElementById("relLinksGrid").innerHTML = char.relations
-    .map((rel) => {
-      const target = D.characters.find((c) => c.id === rel.target);
-      if (!target) return "";
-      return `
-      <a class="rel-link-item" href="character.html?id=${target.id}">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <img class="rel-avatar" src="${target.avatar}" alt="${target.name}" loading="lazy" />
-          <div>
-            <div style="font-weight:700;color:var(--navy);font-size:0.9rem;">${target.name}</div>
-            <div style="font-size:0.82rem;color:var(--ink-body);word-break:keep-all;">${rel.label}</div>
-          </div>
-        </div>
-        <span style="color:var(--navy);font-weight:700;">→</span>
-      </a>`;
-    })
-    .join("");
-
-  // 2D <-> 3D Slider
   const img2d = document.getElementById("img2d");
   const img3d = document.getElementById("img3d");
   const overlay = document.getElementById("compareOverlay");
   const divider = document.getElementById("compareDivider");
   const handle = document.getElementById("compareHandle");
   const range = document.getElementById("compareRange");
+  const stagePills = document.getElementById("stagePills");
+  const stageNoteBox = document.getElementById("stageNoteBox");
+  const stageNoteTitle = document.getElementById("stageNoteTitle");
+  const stageNoteText = document.getElementById("stageNoteText");
 
   function setSlider(pct) {
     const clamped = Math.max(0, Math.min(100, Number(pct)));
@@ -79,11 +40,6 @@
     btn.addEventListener("click", () => setSlider(btn.dataset.preset));
   });
 
-  const stagePills = document.getElementById("stagePills");
-  const stageNoteBox = document.getElementById("stageNoteBox");
-  const stageNoteTitle = document.getElementById("stageNoteTitle");
-  const stageNoteText = document.getElementById("stageNoteText");
-
   function loadImages(src2d, src3d, altPrefix) {
     img2d.src = src2d;
     img2d.alt = `${altPrefix} 2D 원화`;
@@ -91,7 +47,85 @@
     img3d.alt = `${altPrefix} 3D 렌더`;
   }
 
-  if (char.stages && char.stages.length > 0) {
+  function renderProfile(profileObj, relations) {
+    document.title = `${profileObj.name} | 강림 캐릭터 바이블`;
+    document.getElementById("charName").textContent = profileObj.name;
+    document.getElementById("charEn").textContent = profileObj.enName;
+    document.getElementById("charTagline").textContent = profileObj.tagline;
+    document.getElementById("charSummary").textContent = profileObj.summary;
+
+    document.getElementById("profileChips").innerHTML = [
+      ["역할", profileObj.role],
+      ["원전 모티프", profileObj.motif],
+      ["나이 · 성별", `${profileObj.age} · ${profileObj.gender}`],
+      ["상징 소품", profileObj.symbol]
+    ]
+      .map(([k, v]) => `<div class="profile-chip"><span>${k}</span><strong>${v}</strong></div>`)
+      .join("");
+
+    const bibleRows = [
+      ["정체성", profileObj.bible.identity],
+      ["핵심 욕구", profileObj.bible.desire],
+      ["결핍 · 취약점", profileObj.bible.flaw],
+      ["내적 갈등", profileObj.bible.conflict],
+      ["변화 요인", profileObj.bible.turningPoint],
+      ["특기 · 능력", profileObj.bible.ability],
+      ["목소리 · 말투", profileObj.bible.voice]
+    ];
+
+    document.getElementById("bibleAttrs").innerHTML = bibleRows
+      .map(([title, body]) => `<div class="bible-attr"><strong>${title}</strong><span>${body}</span></div>`)
+      .join("");
+
+    document.getElementById("relLinksGrid").innerHTML = (relations || [])
+      .map((rel) => {
+        const target = D.characters.find((c) => c.id === rel.target);
+        if (!target) return "";
+        return `
+        <a class="rel-link-item" href="character.html?id=${target.id}">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img class="rel-avatar" src="${target.avatar}" alt="${target.name}" loading="lazy" />
+            <div>
+              <div class="rel-name">${target.name}</div>
+              <div class="rel-desc">${rel.label}</div>
+            </div>
+          </div>
+          <span class="rel-arrow">→</span>
+        </a>`;
+      })
+      .join("");
+  }
+
+  if (char.members && char.members.length > 0) {
+    // 설기 · 시루 · 절미 통합 모드
+    stagePills.style.display = "flex";
+    stageNoteBox.style.display = "block";
+    stagePills.innerHTML = char.members
+      .map((m) => `<button type="button" class="stage-pill" data-member="${m.id}">${m.label}</button>`)
+      .join("");
+
+    const selectMember = (m) => {
+      stagePills.querySelectorAll(".stage-pill").forEach((b) =>
+        b.classList.toggle("active", b.dataset.member === m.id)
+      );
+      loadImages(m.img2d, m.img3d, m.name);
+      stageNoteTitle.textContent = `${m.label} — ${m.subtitle}`;
+      stageNoteText.textContent = m.desc;
+      renderProfile(m, char.relations);
+    };
+
+    stagePills.querySelectorAll(".stage-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = char.members.find((x) => x.id === btn.dataset.member);
+        if (m) selectMember(m);
+      });
+    });
+
+    const startMember = char.members.find((x) => x.id === initMemberId) || char.members[0];
+    selectMember(startMember);
+  } else if (char.stages && char.stages.length > 0) {
+    // 강림 3단계 모드
+    renderProfile(char, char.relations);
     stagePills.style.display = "flex";
     stageNoteBox.style.display = "block";
     stagePills.innerHTML = char.stages
@@ -119,6 +153,7 @@
 
     selectStage(char.stages[2]);
   } else {
+    renderProfile(char, char.relations);
     loadImages(char.defaultImg2d, char.defaultImg3d, char.name);
   }
 

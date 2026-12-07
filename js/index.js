@@ -1,27 +1,60 @@
-// 메인 페이지 컨트롤러: 히어로 배경 전환 + PPT v24 1:1 HTML 20장 + 캐릭터 바이블 박스
+// 메인 페이지 컨트롤러: 히어로 자동재생 크로스페이드 + PPT v24 1:1 HTML 20장 + 캐릭터 바이블 7박스
 (() => {
-  // 1. Hero Background Switcher (수동 전환 전용 · 타이머 0 · 저발열)
-  const HERO_SCENES = [
-    "assets/hero/scene-1.webp",
-    "assets/hero/scene-2.webp",
-    "assets/hero/scene-3.webp",
-    "assets/hero/scene-4.webp"
-  ];
-  let heroIdx = 0;
-  const heroBg = document.getElementById("heroBgImg");
+  // 1. Hero Background Autoplay Crossfade (순수 opacity 전환 · 백그라운드 탭 자동 정지)
+  const heroSlides = document.querySelectorAll(".hero-bg-slide");
   const heroDots = document.querySelectorAll(".hero-dot");
   const heroPrev = document.getElementById("heroPrev");
   const heroNext = document.getElementById("heroNext");
+  let heroIdx = 0;
+  let heroTimer = null;
 
   function setHeroScene(nextIdx) {
-    heroIdx = (nextIdx + HERO_SCENES.length) % HERO_SCENES.length;
-    if (heroBg) heroBg.src = HERO_SCENES[heroIdx];
+    if (!heroSlides.length) return;
+    heroIdx = (nextIdx + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach((s, i) => s.classList.toggle("active", i === heroIdx));
     heroDots.forEach((d, i) => d.classList.toggle("active", i === heroIdx));
   }
 
-  heroDots.forEach((d, i) => d.addEventListener("click", () => setHeroScene(i)));
-  if (heroPrev) heroPrev.addEventListener("click", () => setHeroScene(heroIdx - 1));
-  if (heroNext) heroNext.addEventListener("click", () => setHeroScene(heroIdx + 1));
+  function startHeroAuto() {
+    stopHeroAuto();
+    if (heroSlides.length <= 1) return;
+    heroTimer = setInterval(() => {
+      if (!document.hidden) setHeroScene(heroIdx + 1);
+    }, 6500);
+  }
+
+  function stopHeroAuto() {
+    if (heroTimer) {
+      clearInterval(heroTimer);
+      heroTimer = null;
+    }
+  }
+
+  heroDots.forEach((d, i) =>
+    d.addEventListener("click", () => {
+      setHeroScene(i);
+      startHeroAuto();
+    })
+  );
+  if (heroPrev) {
+    heroPrev.addEventListener("click", () => {
+      setHeroScene(heroIdx - 1);
+      startHeroAuto();
+    });
+  }
+  if (heroNext) {
+    heroNext.addEventListener("click", () => {
+      setHeroScene(heroIdx + 1);
+      startHeroAuto();
+    });
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopHeroAuto();
+    else startHeroAuto();
+  });
+
+  startHeroAuto();
 
   // 2. PPT v24 1:1 Native HTML Slide Viewer
   const slides = window.PPT_SLIDES || [];
@@ -111,7 +144,6 @@
           .join("");
         allWrap.dataset.built = "1";
       } else if (!allMode && allWrap.dataset.built) {
-        // Keep memory tiny when returning to single-slide mode
         allWrap.innerHTML = "";
         delete allWrap.dataset.built;
       }
@@ -140,14 +172,12 @@
   if (nextBtn) nextBtn.addEventListener("click", () => renderSlide(curIdx + 1, true));
   if (modeBtn) modeBtn.addEventListener("click", toggleAllMode);
 
-  // Keyboard navigation
   document.addEventListener("keydown", (e) => {
     if (allMode || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
     if (e.key === "ArrowLeft") renderSlide(curIdx - 1, true);
     if (e.key === "ArrowRight") renderSlide(curIdx + 1, true);
   });
 
-  // Mobile swipe on slide frame
   if (frameEl) {
     let startX = 0;
     let startY = 0;
@@ -175,7 +205,6 @@
     );
   }
 
-  // Responsive scale without polling
   let resizeTimer = null;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
@@ -189,7 +218,7 @@
     if (sec) sec.scrollIntoView();
   }
 
-  // 3. Character Bible Boxes Only (이미지 + 이름만, 부가 설명·배지 0개)
+  // 3. Character Bible Boxes Only (7개 — 설기·시루·절미 통합, 부가 설명·배지 0개)
   const castGrid = document.getElementById("castGrid");
   const chars = (window.GANGRIM_DATA && window.GANGRIM_DATA.characters) || [];
   if (castGrid && chars.length) {
@@ -197,7 +226,7 @@
       .map(
         (c) => `
       <a class="cast-box" href="character.html?id=${c.id}">
-        <div class="cast-box-visual">
+        <div class="cast-box-visual${c.isTrio ? " is-trio" : ""}">
           <img src="${c.imgCutout}" alt="${c.name}" />
         </div>
         <div class="cast-box-name">

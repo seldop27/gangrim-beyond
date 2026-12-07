@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>강림: 저승으로 가는 길</title>
-  <meta name="theme-color" content="#07112B" />
+  <meta name="theme-color" content="#0B111E" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -27,32 +27,39 @@
     </div>
   </header>
 
-  <!-- 구획 1: 첫 화면 -->
+  <!-- 구획 1: 시네마틱 히어로 (왼쪽 로고 · 자동재생 크로스페이드 · 시네마 그림자) -->
   <section class="hero" id="top">
-    <img class="hero-bg-img" id="heroBgImg" src="assets/hero/scene-1.webp" alt="" fetchpriority="high" />
+    <div class="hero-backdrop-stack" id="heroBackdropStack" aria-hidden="true">
+      <div class="hero-bg-slide active" style="background-image:url('assets/hero/scene-1.webp');"></div>
+      <div class="hero-bg-slide" style="background-image:url('assets/hero/scene-2.webp');"></div>
+      <div class="hero-bg-slide" style="background-image:url('assets/hero/scene-3.webp');"></div>
+      <div class="hero-bg-slide" style="background-image:url('assets/hero/scene-4.webp');"></div>
+    </div>
     <div class="hero-scrim" aria-hidden="true"></div>
 
-    <div class="hero-center">
-      <img class="hero-logo" src="assets/logo-hero.webp" alt="Disney GANGRIM" />
-      <h1 class="hero-title-ko">
-        <span class="hero-title-main">강림</span>
-        <span class="hero-title-sep" aria-hidden="true">:</span>
-        <span class="hero-title-sub">저승으로 가는 길</span>
-      </h1>
+    <div class="container hero-content">
+      <div class="hero-brand-block">
+        <img class="hero-logo" src="assets/logo-hero.webp" alt="Disney GANGRIM" fetchpriority="high" />
+        <h1 class="hero-title-ko">
+          <span class="hero-title-main">강림</span>
+          <span class="hero-title-sep" aria-hidden="true">:</span>
+          <span class="hero-title-sub">저승으로 가는 길</span>
+        </h1>
+      </div>
+
+      <div class="hero-dots" role="tablist" aria-label="배경 선택">
+        <button type="button" class="hero-dot active" aria-label="1"></button>
+        <button type="button" class="hero-dot" aria-label="2"></button>
+        <button type="button" class="hero-dot" aria-label="3"></button>
+        <button type="button" class="hero-dot" aria-label="4"></button>
+      </div>
     </div>
 
     <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="이전 배경">‹</button>
     <button type="button" class="hero-arrow next" id="heroNext" aria-label="다음 배경">›</button>
-
-    <div class="hero-dots" role="tablist" aria-label="배경 선택">
-      <button type="button" class="hero-dot active" aria-label="1"></button>
-      <button type="button" class="hero-dot" aria-label="2"></button>
-      <button type="button" class="hero-dot" aria-label="3"></button>
-      <button type="button" class="hero-dot" aria-label="4"></button>
-    </div>
   </section>
 
-  <!-- 구획 2: 기말 발표 20장 (PPT v24 1:1 HTML) -->
+  <!-- 구획 2: 기말 발표 20장 (PPT v24 1:1 HTML/CSS/SVG) -->
   <section class="slides-section" id="slides">
     <div class="container">
       <div class="slides-bar">
@@ -78,7 +85,7 @@
     </div>
   </section>
 
-  <!-- 구획 3: 캐릭터 바이블 연결 박스 -->
+  <!-- 구획 3: 캐릭터 바이블 연결 박스 (7개 — 설기·시루·절미 통합) -->
   <section class="cast-section" id="characters">
     <div class="container">
       <h2 class="cast-heading">캐릭터 바이블</h2>

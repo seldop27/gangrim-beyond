@@ -1,4 +1,4 @@
-// <강림: 저승으로 가는 길> 캐릭터 바이블 데이터셋 (초경량화)
+// <강림: 저승으로 가는 길> 캐릭터 바이블 데이터셋 (설기·시루·절미 통합 7인/팀 구성)
 window.GANGRIM_DATA = {
   characters: [
     {
@@ -54,7 +54,7 @@ window.GANGRIM_DATA = {
       relations: [
         { target: "gangsuk", label: "당연하게 여기던 집의 돌봄 → 여정 끝에 되찾는 가족의 가치" },
         { target: "gangsik", label: "말없이 곁을 지켜 온 수호자 → 저승 새집에서 다시 함께할 식구" },
-        { target: "seolgi", label: "흰 떡으로 맺은 길동무 → 혼자서는 못 할 일을 함께 넘는 연대" },
+        { target: "sapsal", label: "흰 떡으로 맺은 세 길동무 → 혼자서는 못 할 일을 함께 넘는 연대" },
         { target: "naru", label: "어리숙해 보이던 관리 → 사람의 마음을 돌보는 법을 가르쳐 준 동료" },
         { target: "raon", label: "규칙을 지키는 권위자 → 결핍을 알아보고 후계자로 품어 준 어른" },
         { target: "gami", label: "같은 그리움, 남을 희생시키는 거울상 → 단호히 거절한 왜곡된 가족애" }
@@ -120,94 +120,96 @@ window.GANGRIM_DATA = {
       ]
     },
     {
-      id: "seolgi",
-      name: "설기",
-      enName: "Seolgi (Byeonggil)",
-      role: "첫째 삽살개",
-      age: "15세",
-      gender: "남성",
-      motif: "귀환길을 이끄는 흰 강아지 · 과양생처의 첫째 아들",
-      symbol: "붉은 브릿지 · 동그란 눈과 환한 미소",
-      tagline: "흰 떡 한 조각에 마음을 열고 강림 곁을 가장 적극적으로 지키는 첫째 길동무",
-      summary: "세 삽살개의 맏형. 하얀 복슬털 사이로 동그란 눈을 드러내고 혀를 내민 채 웃는 밝은 성격으로, 갈래길에서 강림을 가장 먼저 따르며 위험 앞에서도 주저 없이 강림 편에 선다. 실은 세 오빠의 수명을 대신 살아 짐승이 된 가미 부인의 장남(병길)이다.",
-      defaultImg2d: "assets/characters/seolgi-2d.webp",
-      defaultImg3d: "assets/characters/seolgi-3d.webp",
-      imgCutout: "assets/cast/seolgi.webp",
-      avatar: "assets/cast/seolgi-avatar.webp",
-      bible: {
-        identity: "강림의 첫 번째 길동무이자 저승의 수호동물(정체는 가미 부인의 장남 병길)",
-        desire: "대신 누린 삶의 빚을 갚고 떳떳하게 사는 것, 그리고 흰 떡",
-        flaw: "사람 말을 할 수 없어 진실을 몸짓과 짖음으로만 전해야 하는 답답함",
-        conflict: "어머니 가미 부인의 회유와, 강림과 쌓은 동료애·부채감 사이의 갈등",
-        turningPoint: "그림 속에서 자신들의 정체를 알아챈 뒤, 절정부에서 어머니를 뿌리치고 강림을 구함",
-        ability: "우렁찬 짖음으로 원혼을 물리치고 코믹 송의 후렴을 책임지는 행동파",
-        voice: "명랑한 짖음과 활기찬 꼬리 흔들기"
-      },
+      id: "sapsal",
+      isTrio: true,
+      name: "설기 · 시루 · 절미",
+      enName: "Seolgi · Siru · Jeolmi",
+      imgCutout: "assets/cast/sapsal-trio.webp",
+      avatar: "assets/cast/sapsal-trio-avatar.webp",
+      members: [
+        {
+          id: "seolgi",
+          label: "01 설기",
+          name: "설기",
+          enName: "Seolgi (Byeonggil)",
+          role: "첫째 삽살개",
+          age: "15세",
+          gender: "남성",
+          motif: "귀환길을 이끄는 흰 강아지 · 과양생처의 첫째 아들",
+          symbol: "붉은 브릿지 · 동그란 눈과 환한 미소",
+          tagline: "흰 떡 한 조각에 마음을 열고 강림 곁을 가장 적극적으로 지키는 첫째 길동무",
+          summary: "세 삽살개의 맏형. 하얀 복슬털 사이로 동그란 눈을 드러내고 혀를 내민 채 웃는 밝은 성격으로, 갈래길에서 강림을 가장 먼저 따르며 위험 앞에서도 주저 없이 강림 편에 선다. 실은 세 오빠의 수명을 대신 살아 짐승이 된 가미 부인의 장남(병길)이다.",
+          img2d: "assets/characters/seolgi-2d.webp",
+          img3d: "assets/characters/seolgi-3d.webp",
+          subtitle: "행동파 맏형 · 붉은 브릿지",
+          desc: "동그란 눈과 밝은 표정으로 강림을 가장 먼저 따르며, 위기 앞에서 우렁찬 짖음으로 원혼을 물리치는 행동파 맏형.",
+          bible: {
+            identity: "강림의 첫 번째 길동무이자 저승의 수호동물(정체는 가미 부인의 장남 병길)",
+            desire: "대신 누린 삶의 빚을 갚고 떳떳하게 사는 것, 그리고 흰 떡",
+            flaw: "사람 말을 할 수 없어 진실을 몸짓과 짖음으로만 전해야 하는 답답함",
+            conflict: "어머니 가미 부인의 회유와, 강림과 쌓은 동료애·부채감 사이의 갈등",
+            turningPoint: "그림 속에서 자신들의 정체를 알아챈 뒤, 절정부에서 어머니를 뿌리치고 강림을 구함",
+            ability: "우렁찬 짖음으로 원혼을 물리치고 코믹 송의 후렴을 책임지는 행동파",
+            voice: "명랑한 짖음과 활기찬 꼬리 흔들기"
+          }
+        },
+        {
+          id: "siru",
+          label: "02 시루",
+          name: "시루",
+          enName: "Siru (Byeonggu)",
+          role: "둘째 삽살개",
+          age: "15세",
+          gender: "남성",
+          motif: "귀환길을 이끄는 흰 강아지 · 과양생처의 둘째 아들",
+          symbol: "눈을 덮은 하얀 앞머리 · 붉은 끝털",
+          tagline: "앞은 잘 안 보여도 냄새 하나로 저승 표지와 사건의 실마리를 짚어 내는 후각 탐정",
+          summary: "세 삽살개의 둘째. 복슬복슬한 하얀 앞머리가 눈을 완전히 덮어 엉뚱한 방향으로 행진하곤 하지만, 누구보다 예민한 코로 안개 낀 갈래길의 표지와 가짜 적패지의 냄새를 정확히 추적한다.",
+          img2d: "assets/characters/siru-2d.webp",
+          img3d: "assets/characters/siru-3d.webp",
+          subtitle: "후각 탐정 둘째 · 눈 덮은 앞머리",
+          desc: "긴 앞머리 때문에 시야가 가려져 엉뚱한 곳으로 돌진하기도 하지만, 뛰어난 후각으로 갈래길 표지와 가짜 적패지를 정확히 추적하는 둘째.",
+          bible: {
+            identity: "안개 속 갈래길의 길잡이이자 단서 추적 담당(정체는 가미 부인의 차남 병구)",
+            desire: "남의 수명을 훔치지 않고 떳떳하게 곁을 지키는 것",
+            flaw: "긴 앞머리 때문에 시야가 가려져 종종 엉뚱한 곳으로 돌진함",
+            conflict: "자신도 모르는 사이 죄를 떠안았다는 부채감",
+            turningPoint: "후각으로 까마귀와 저승 표지를 추적해 사건 해결의 결정적 통로를 염",
+            ability: "저승 표지와 적패지의 냄새 추적, 좁은 개구멍 잠입",
+            voice: "킁킁거리는 숨소리와 엉뚱한 방향 전환"
+          }
+        },
+        {
+          id: "jeolmi",
+          label: "03 절미",
+          name: "절미",
+          enName: "Jeolmi (Byeonggyeol)",
+          role: "셋째 삽살개",
+          age: "15세",
+          gender: "남성",
+          motif: "귀환길을 이끄는 흰 강아지 · 과양생처의 셋째 아들",
+          symbol: "머리 위 나뭇잎 · 결정적 재채기",
+          tagline: "재채기 한 번으로 긴장을 풀고, 결정적 순간 바느질 바구니를 아궁이에 던지는 막내",
+          summary: "흙에 많이 굴러 머리 위에 나뭇잎을 달고 다니는 느긋한 막내. 매사에 반쯤 감긴 눈으로 재채기를 터뜨려 엄숙한 분위기를 깨지만, 절정부에서 가미 부인의 바느질 바구니를 아궁이에 던져 넣어 모든 희생자의 혼을 해방한다.",
+          img2d: "assets/characters/jeolmi-2d.webp",
+          img3d: "assets/characters/jeolmi-3d.webp",
+          subtitle: "느긋한 승부사 막내 · 머리 위 나뭇잎",
+          desc: "매사에 반쯤 감긴 눈으로 재채기를 터뜨리지만, 결정적 순간 가미 부인의 바느질 바구니를 아궁이에 던져 모든 혼을 해방하는 막내.",
+          bible: {
+            identity: "분위기 환기 담당이자 결정적 승부수를 날리는 막내(정체는 가미 부인의 삼남 병결)",
+            desire: "흰 떡을 배불리 먹고 가족들과 오래 행복하게 사는 것",
+            flaw: "타이밍 못 맞추는 재채기로 노래 끝음을 날리거나 소동을 일으킴",
+            conflict: "가장 어리고 느긋해 보이지만 누구보다 단호하게 그릇된 굴레를 끊어 냄",
+            turningPoint: "가미 부인의 바느질 바구니와 가짜 적패지 더미를 아궁이에 던져 넣어 사건을 종결",
+            ability: "예측 불가한 타이밍의 재채기와 작은 체구를 살린 민첩한 기지",
+            voice: "에취 재채기와 느긋한 낑낑거림"
+          }
+        }
+      ],
       relations: [
-        { target: "gangrim", label: "권위를 내려놓게 만들고 혼자서는 넘지 못할 위기를 함께 건너는 동료" },
-        { target: "siru", label: "후각 탐정 둘째 동생과 찰떡 호흡" },
-        { target: "jeolmi", label: "엉뚱한 막내를 챙기는 맏형" },
-        { target: "gami", label: "어머니의 왜곡된 사랑을 거부하고 스스로 바른 길을 택함" }
-      ]
-    },
-    {
-      id: "siru",
-      name: "시루",
-      enName: "Siru (Byeonggu)",
-      role: "둘째 삽살개",
-      age: "15세",
-      gender: "남성",
-      motif: "귀환길을 이끄는 흰 강아지 · 과양생처의 둘째 아들",
-      symbol: "눈을 덮은 하얀 앞머리 · 붉은 끝털",
-      tagline: "앞은 잘 안 보여도 냄새 하나로 저승 표지와 사건의 실마리를 짚어 내는 후각 탐정",
-      summary: "세 삽살개의 둘째. 복슬복슬한 하얀 앞머리가 눈을 완전히 덮어 엉뚱한 방향으로 행진하곤 하지만, 누구보다 예민한 코로 안개 낀 갈래길의 표지와 가짜 적패지의 냄새를 정확히 추적한다.",
-      defaultImg2d: "assets/characters/siru-2d.webp",
-      defaultImg3d: "assets/characters/siru-3d.webp",
-      imgCutout: "assets/cast/siru.webp",
-      avatar: "assets/cast/siru-avatar.webp",
-      bible: {
-        identity: "안개 속 갈래길의 길잡이이자 단서 추적 담당(정체는 가미 부인의 차남 병구)",
-        desire: "남의 수명을 훔치지 않고 떳떳하게 곁을 지키는 것",
-        flaw: "긴 앞머리 때문에 시야가 가려져 종종 엉뚱한 곳으로 돌진함",
-        conflict: "자신도 모르는 사이 죄를 떠안았다는 부채감",
-        turningPoint: "후각으로 까마귀와 저승 표지를 추적해 사건 해결의 결정적 통로를 염",
-        ability: "저승 표지와 적패지의 냄새 추적, 좁은 개구멍 잠입",
-        voice: "킁킁거리는 숨소리와 엉뚱한 방향 전환"
-      },
-      relations: [
-        { target: "gangrim", label: "안개 낀 갈래길과 까마귀 사당 잠입에서 강림의 눈과 코가 되어 줌" },
-        { target: "seolgi", label: "행동파 형과 함께 움직이는 삼형제 중 둘째" },
-        { target: "gami", label: "자신들의 대신살이 진실을 깨닫고 어머니의 회유를 거부" }
-      ]
-    },
-    {
-      id: "jeolmi",
-      name: "절미",
-      enName: "Jeolmi (Byeonggyeol)",
-      role: "셋째 삽살개",
-      age: "15세",
-      gender: "남성",
-      motif: "귀환길을 이끄는 흰 강아지 · 과양생처의 셋째 아들",
-      symbol: "머리 위 나뭇잎 · 결정적 재채기",
-      tagline: "재채기 한 번으로 긴장을 풀고, 결정적 순간 바느질 바구니를 아궁이에 던지는 막내",
-      summary: "흙에 많이 굴러 머리 위에 나뭇잎을 달고 다니는 느긋한 막내. 매사에 반쯤 감긴 눈으로 재채기를 터뜨려 엄숙한 분위기를 깨지만, 절정부에서 가미 부인의 바느질 바구니를 아궁이에 던져 넣어 모든 희생자의 혼을 해방한다.",
-      defaultImg2d: "assets/characters/jeolmi-2d.webp",
-      defaultImg3d: "assets/characters/jeolmi-3d.webp",
-      imgCutout: "assets/cast/jeolmi.webp",
-      avatar: "assets/cast/jeolmi-avatar.webp",
-      bible: {
-        identity: "분위기 환기 담당이자 결정적 승부수를 날리는 막내(정체는 가미 부인의 삼남 병결)",
-        desire: "흰 떡을 배불리 먹고 가족들과 오래 행복하게 사는 것",
-        flaw: "타이밍 못 맞추는 재채기로 노래 끝음을 날리거나 소동을 일으킴",
-        conflict: "가장 어리고 느긋해 보이지만 누구보다 단호하게 그릇된 굴레를 끊어 냄",
-        turningPoint: "가미 부인의 바느질 바구니와 가짜 적패지 더미를 아궁이에 던져 넣어 사건을 종결",
-        ability: "예측 불가한 타이밍의 재채기와 작은 체구를 살린 민첩한 기지",
-        voice: "에취 재채기와 느긋한 낑낑거림"
-      },
-      relations: [
-        { target: "gangrim", label: "첫 만남의 긴장을 재채기로 풀고, 절정부에서 강림과 희생자들을 구원" },
-        { target: "seolgi", label: "삼형제 막내로 형들과 늘 붙어 다님" },
-        { target: "gami", label: "가미 부인의 저주 매개체(바느질 바구니)를 직접 불태워 굴레를 끊음" }
+        { target: "gangrim", label: "권위를 내려놓게 만들고 혼자서는 넘지 못할 위기를 함께 건너는 세 길동무" },
+        { target: "gami", label: "수명을 훔쳐 살린 친어머니의 왜곡된 사랑을 거부하고 스스로 바른 길을 택함" },
+        { target: "naru", label: "갈래길과 저승 본청에서 함께 위험을 헤쳐 나가는 든든한 수호 동료" }
       ]
     },
     {
@@ -236,7 +238,8 @@ window.GANGRIM_DATA = {
       },
       relations: [
         { target: "gangrim", label: "독선적으로 일하던 강림에게 '사람의 마음을 돌보는 동료의 일'을 보여 줌" },
-        { target: "raon", label: "저승의 질서와 행정을 현장에서 떠받치는 충직한 실무자" }
+        { target: "raon", label: "저승의 질서와 행정을 현장에서 떠받치는 충직한 실무자" },
+        { target: "sapsal", label: "갈래길에서 함께 망자를 지키고 사건 단서를 좇는 동료들" }
       ]
     },
     {
@@ -294,7 +297,7 @@ window.GANGRIM_DATA = {
       },
       relations: [
         { target: "gangrim", label: "같은 그리움에서 출발했으나 정반대의 선택을 보여 주는 거울상" },
-        { target: "seolgi", label: "수명을 훔쳐 살린 친아들들에게 끝내 거부당하는 비극적 어머니" },
+        { target: "sapsal", label: "수명을 훔쳐 살린 친아들 삼형제에게 끝내 거부당하는 비극적 어머니" },
         { target: "gangsuk", label: "헌신의 바느질(강숙)과 대비되는 집착의 바느질(가미 부인)" }
       ]
     }
