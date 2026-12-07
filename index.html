@@ -3,396 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>강림: 저승으로 가는 길 | GANGRIM: Beyond This World</title>
-  <meta name="description" content="한국 신화 〈차사본풀이〉 기반 디즈니 장편 뮤지컬 애니메이션 기획 〈강림: 저승으로 가는 길〉 공식 웹사이트 및 기말 발표 HTML 동행 뷰어." />
+  <title>강림: 저승으로 가는 길</title>
   <meta name="theme-color" content="#07112B" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Global Header -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-mark">
-        <span class="brand-emblem" aria-hidden="true">G</span>
-        <span class="brand-text">
-          <span class="brand-ko">강림: 저승으로 가는 길</span>
-          <span class="brand-en">GANGRIM · BEYOND THIS WORLD</span>
-        </span>
-      </a>
+      <a href="#top" class="brand-link">강림: 저승으로 가는 길</a>
 
-      <nav class="nav-links" aria-label="주 메뉴">
-        <a href="deck.html" class="nav-deck-pill">발표 자료 (20장)</a>
-        <a href="#story">스토리</a>
-        <a href="#characters">등장인물</a>
-        <a href="#world">세계관</a>
-        <a href="#music">사운드트랙</a>
-        <a href="#craft">제작 노트</a>
+      <nav class="nav-links" aria-label="메뉴">
+        <a href="#slides">발표 자료</a>
+        <a href="#characters">캐릭터 바이블</a>
       </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="pc-switch-btn" data-open-pc-bridge aria-label="PC에서 크게 보기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          <span class="pc-btn-label">PC로 보기</span>
-        </button>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
-      </div>
+      <button type="button" class="pc-btn" data-open-pc-bridge aria-label="PC에서 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+        <span>PC로 보기</span>
+      </button>
     </div>
   </header>
 
-  <!-- Mobile Slide Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="deck.html" class="drawer-highlight">▶ 기말 발표 자료 따라보기 (20장 HTML)</a>
-    <a href="#story">스토리 & 5막 스틸컷</a>
-    <a href="#characters">등장인물 & 관계도</a>
-    <a href="#world">이승 · 갈래길 · 저승 세계관</a>
-    <a href="#music">오리지널 사운드트랙 (6곡)</a>
-    <a href="#craft">제작 노트 · 고증 · IP 전략</a>
-    <button type="button" data-open-pc-bridge>PC 큰 화면으로 링크 보내기</button>
-  </div>
-
-  <!-- ======================================================================
-       CINEMATIC FILM HERO (Full-Bleed Key Art — Disney Movies Style)
-       ====================================================================== -->
-  <section class="film-hero" id="top">
-    <div class="hero-backdrop-stack" id="heroBackdropStack">
-      <div class="hero-bg-slide active" style="background-image:url('assets/v24/image-13-5.webp');"></div>
-      <div class="hero-bg-slide" style="background-image:url('assets/v24/image-13-4.webp');"></div>
-      <div class="hero-bg-slide" style="background-image:url('assets/v24/image-13-6.webp');"></div>
-      <div class="hero-bg-slide" style="background-image:url('assets/v24/image-13-2.webp');"></div>
-    </div>
+  <!-- 구획 1: 첫 화면 -->
+  <section class="hero" id="top">
+    <img class="hero-bg-img" id="heroBgImg" src="assets/hero/scene-1.webp" alt="" fetchpriority="high" />
     <div class="hero-scrim" aria-hidden="true"></div>
-    <svg class="hero-star-arc" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-      <circle cx="480" cy="120" r="340" stroke="url(#goldArc)" stroke-width="1.2" stroke-dasharray="4 7"/>
-      <circle cx="480" cy="120" r="240" stroke="url(#goldArc)" stroke-width="0.9" opacity="0.6"/>
-      <defs>
-        <linearGradient id="goldArc" x1="120" y1="0" x2="560" y2="500">
-          <stop offset="0%" stop-color="#F5E7C4" stop-opacity="0.8"/>
-          <stop offset="100%" stop-color="#C9A24A" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-    </svg>
 
-    <div class="container hero-content">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-kicker">DISNEY ORIGINAL ANIMATION PROPOSAL · WDAS-RFP-2026-K01</div>
-          <div class="hero-logo-wrap">
-            <img src="assets/logo-gangrim.webp" alt="Disney GANGRIM 공식 로고" />
-          </div>
-          <h1 class="hero-title-ko">강림: 저승으로 가는 길</h1>
-          <p class="hero-catchphrase">“가족을 찾아, 세상 너머로”</p>
-          <p class="hero-logline">
-            저승사자에게 끌려간 소년들에게서 실종된 세 오빠의 얼굴을 발견한 소녀 강림이,
-            산 몸으로 저승의 문을 두드린다. 한국 신화 〈차사본풀이〉에서 피어난 가족 뮤지컬 어드벤처.
-          </p>
+    <div class="hero-center">
+      <img class="hero-logo" src="assets/logo-hero.webp" alt="Disney GANGRIM" />
+      <h1 class="hero-title-ko">
+        <span class="hero-title-main">강림</span>
+        <span class="hero-title-sep" aria-hidden="true">:</span>
+        <span class="hero-title-sub">저승으로 가는 길</span>
+      </h1>
+    </div>
 
-          <div class="hero-meta-bar">
-            <span class="meta-pill">105분</span>
-            <span class="meta-pill">가족 · 뮤지컬 · 판타지 · 어드벤처</span>
-            <span class="meta-pill">원작 제주 무속신화 〈차사본풀이〉</span>
-          </div>
+    <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="이전 배경">‹</button>
+    <button type="button" class="hero-arrow next" id="heroNext" aria-label="다음 배경">›</button>
 
-          <div class="hero-cta-row">
-            <a href="deck.html" class="btn btn-crimson">
-              ▶ 발표 자료 따라보기 (20장 HTML)
-            </a>
-            <a href="#story" class="btn btn-glass">
-              작품 세계 둘러보기 ↓
-            </a>
-            <button type="button" class="btn btn-glass" data-open-pc-bridge>
-              PC에서 이어서 보기
-            </button>
-          </div>
-        </div>
-
-        <aside class="hero-scene-switcher" aria-label="세계관 배경 장면 전환">
-          <div class="scene-label-top">
-            <span>WORLD CONCEPT ART</span>
-            <span id="sceneCounter">01 / 04</span>
-          </div>
-          <p class="scene-caption-live" id="sceneCaption">
-            <strong>저승 고을</strong> — 남청빛 밤하늘 아래 붉은 등불이 이어진 차사 본청과 한옥 마을
-          </p>
-          <div class="scene-thumbs" id="sceneThumbs">
-            <button type="button" class="scene-thumb-btn active" data-scene="0" aria-label="저승 고을">
-              <img src="assets/v24/image-13-5.webp" alt="저승 고을" />
-            </button>
-            <button type="button" class="scene-thumb-btn" data-scene="1" aria-label="갈래길과 헹기못">
-              <img src="assets/v24/image-13-4.webp" alt="갈래길과 헹기못" />
-            </button>
-            <button type="button" class="scene-thumb-btn" data-scene="2" aria-label="저승왕 라온의 궁궐">
-              <img src="assets/v24/image-13-6.webp" alt="저승왕의 궁궐" />
-            </button>
-            <button type="button" class="scene-thumb-btn" data-scene="3" aria-label="이승 강림의 집">
-              <img src="assets/v24/image-13-2.webp" alt="이승 강림의 집" />
-            </button>
-          </div>
-        </aside>
-      </div>
+    <div class="hero-dots" role="tablist" aria-label="배경 선택">
+      <button type="button" class="hero-dot active" aria-label="1"></button>
+      <button type="button" class="hero-dot" aria-label="2"></button>
+      <button type="button" class="hero-dot" aria-label="3"></button>
+      <button type="button" class="hero-dot" aria-label="4"></button>
     </div>
   </section>
 
-  <!-- ======================================================================
-       TOP PRESENTATION COMPANION HUB (PPT Live Follow-Along right at the top!)
-       ====================================================================== -->
-  <section class="pitch-companion-band" id="presentation-hub" aria-label="기말 발표 자료 바로가기">
+  <!-- 구획 2: 기말 발표 20장 (PPT v24 1:1 HTML) -->
+  <section class="slides-section" id="slides">
     <div class="container">
-      <div class="companion-card">
-        <div>
-          <div class="companion-eyebrow">
-            <span class="live-dot" aria-hidden="true"></span>
-            PRESENTATION COMPANION · 기말 발표 20장 HTML
-          </div>
-          <h2 class="companion-title">발표를 들으며 20장 슬라이드를 실시간으로 함께 보세요</h2>
-          <p class="companion-desc">
-            최신 발표 자료(v24)의 디자인과 전체 내용을 모바일·PC에서 선명하게 읽고 확대할 수 있는 네이티브 HTML 뷰어로 구성했습니다.
-          </p>
-          <div class="chapter-jump-row">
-            <a class="chapter-chip" href="deck.html#s01"><span>01–02</span> 기획 개요 · R1–R5</a>
-            <a class="chapter-chip" href="deck.html#s03"><span>03–04</span> 01 이야기의 뿌리</a>
-            <a class="chapter-chip" href="deck.html#s05"><span>05–07</span> 02 모두의 그리움</a>
-            <a class="chapter-chip" href="deck.html#s08"><span>08–13</span> 03 강림의 세계</a>
-            <a class="chapter-chip" href="deck.html#s14"><span>14–16</span> 04 한국의 결</a>
-            <a class="chapter-chip" href="deck.html#s17"><span>17–20</span> 05 극장 밖으로</a>
-          </div>
+      <div class="slides-bar">
+        <div class="slides-heading">
+          <h2>발표 자료</h2>
+          <span class="slide-counter" id="slideCounter">01 / 20</span>
         </div>
-        <div class="companion-cta-col">
-          <a href="deck.html" class="btn btn-crimson">발표 자료 전체 열기 (1–20장) →</a>
-          <span class="companion-sub-note">모바일 자동 읽기 · 이미지 클릭 확대 · 발표 요지 포함</span>
+        <div class="slides-controls">
+          <button type="button" class="ctrl-btn" id="slidePrevBtn">← 이전</button>
+          <button type="button" class="ctrl-btn" id="slideNextBtn">다음 →</button>
+          <button type="button" class="ctrl-btn" id="slideModeBtn">전체 펼치기</button>
         </div>
       </div>
+
+      <div id="pptSingleWrap">
+        <div class="ppt-frame" id="pptFrame">
+          <div class="ppt-stage" id="pptStage"></div>
+        </div>
+        <div class="slide-strip" id="slideStrip" aria-label="슬라이드 번호 선택"></div>
+      </div>
+
+      <div class="slides-all-list" id="pptAllWrap" style="display:none;"></div>
     </div>
   </section>
 
-  <!-- ======================================================================
-       SECTION 1: THE STORY (Synopsis + 5-Act Cinematic Gallery)
-       ====================================================================== -->
-  <section class="film-section" id="story">
+  <!-- 구획 3: 캐릭터 바이블 연결 박스 -->
+  <section class="cast-section" id="characters">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">THE STORY</div>
-          <h2 class="section-title">세 오빠를 찾아 저승으로, 남의 가족까지 지키는 공주로</h2>
-          <p class="section-desc">
-            혼자 모든 것을 감당하려던 이승의 관리 강림이 저승길의 만남을 통해 돌봄과 연대의 의미를 깨닫는 5막의 여정입니다.
-          </p>
-        </div>
-        <a href="deck.html#s08" class="btn btn-outline">발표 8장 서사 구성 보기 →</a>
-      </div>
-
-      <div class="synopsis-split">
-        <div class="synopsis-editorial">
-          <p class="synopsis-quote">
-            “어린 시절 옥 윷을 나눠 가진 세 오빠가 사라진 뒤, 강림은 홀로 강해지는 법만 배웠다.
-            그러던 어느 날, 이승의 여인 가미 부인이 내민 그림 속에서 그리워하던 오빠들의 얼굴을 마주한다.”
-          </p>
-          <p class="synopsis-body">
-            가택신 강숙과 강식이 밤새 챙겨 준 흰 떡과 가위를 품고 스스로 저승행에 오른 강림.
-            빛바랜 안개 속 갈래길에서 세 삽살개 설기·시루·절미를 만나고, 일손이 모자란 저승 본청에서 선배 차사 나루와 함께 망자들의 마음을 살피며
-            혼자서는 보지 못했던 온기를 배운다. 마침내 가짜 적패지 뒤에 숨겨진 비극적 진실 앞에 선 강림은,
-            같은 그리움에서 출발했지만 남을 희생시킨 거울상 가미 부인의 유혹을 단호히 거절하고
-            모든 가족의 길을 지키는 ‘저승의 공주’로 거듭난다.
-          </p>
-        </div>
-
-        <div class="pillars-mini-grid">
-          <div class="pillar-row">
-            <div class="pillar-num">01</div>
-            <div>
-              <h3>보편적 가족의 그리움</h3>
-              <p>수직적 효나 권위가 아니라, 떠난 가족을 아끼고 끝까지 배웅하는 수평적 애도로 전 세계 관객과 만납니다.</p>
-            </div>
-          </div>
-          <div class="pillar-row">
-            <div class="pillar-num">02</div>
-            <div>
-              <h3>한국 상장례 문화의 저승</h3>
-              <p>적패지·명부·노잣돈 호위·현몽 배달까지, 한국 민속의 상상력을 살아 숨 쉬는 애니메이션 세계로 세웠습니다.</p>
-            </div>
-          </div>
-          <div class="pillar-row">
-            <div class="pillar-num">03</div>
-            <div>
-              <h3>두 선율과 6곡의 뮤지컬</h3>
-              <p>강림의 I Want Song과 Main Theme 두 선율이 5막을 관통하고, 4인의 조연 넘버가 극의 리듬을 완성합니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="storyboard-rail" id="storyboardRail"></div>
+      <h2 class="cast-heading">캐릭터 바이블</h2>
+      <div class="cast-grid" id="castGrid"></div>
     </div>
   </section>
 
-  <!-- ======================================================================
-       SECTION 2: MEET THE CHARACTERS (Disney Poster Cards + Relationship Map)
-       ====================================================================== -->
-  <section class="film-section soft" id="characters">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">MEET THE CHARACTERS</div>
-          <h2 class="section-title">이승과 저승의 9인 캐릭터</h2>
-          <p class="section-desc">
-            카드를 누르면 각 인물의 전용 캐릭터 바이블로 이동해 <strong>2D 컨셉 원화 ↔ 3D 디즈니 렌더 비교 슬라이더</strong>를 직접 체험할 수 있습니다.
-          </p>
-        </div>
-        <div class="cast-filter-bar" id="castFilters">
-          <button type="button" class="filter-pill active" data-filter="all">전체 9인</button>
-          <button type="button" class="filter-pill" data-filter="center">강림</button>
-          <button type="button" class="filter-pill" data-filter="living">이승 가택신</button>
-          <button type="button" class="filter-pill" data-filter="journey">여정·저승</button>
-          <button type="button" class="filter-pill" data-filter="villain">빌런</button>
-        </div>
-      </div>
-
-      <div class="cast-poster-grid" id="castPosterGrid"></div>
-
-      <!-- Interactive Relationship Map -->
-      <div class="relation-box">
-        <div class="rel-header">
-          <div>
-            <div class="section-eyebrow" style="margin-bottom:4px;">CHARACTER DYNAMICS</div>
-            <h3>강림을 둘러싼 관계 — 이승에서 잃은 것과 여정에서 되찾은 가치</h3>
-          </div>
-          <span style="font-size:0.82rem; color:var(--ink-muted);">인물을 눌러 관계 변화를 확인하세요</span>
-        </div>
-
-        <div class="rel-columns">
-          <div>
-            <div class="rel-col-label">잃어버린 가치 · 이승의 곁</div>
-            <div class="rel-node-list" id="relLeftList"></div>
-          </div>
-
-          <div class="rel-center-stage" id="relCenterStage"></div>
-
-          <div>
-            <div class="rel-col-label gain">되찾은 가치 · 여정에서 만난 이들</div>
-            <div class="rel-node-list" id="relRightList"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       SECTION 3: EXPLORE THE REALMS (Full-Width World Gallery)
-       ====================================================================== -->
-  <section class="film-section dark" id="world">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">EXPLORE THE REALMS</div>
-          <h2 class="section-title">적패지와 명부로 이어진 세 층의 세계</h2>
-          <p class="section-desc">
-            황토빛 이승에서 빛바랜 안개의 갈래길을 지나 남청빛 저승 궁궐까지 — 색채와 규칙으로 설계된 〈강림〉의 공간을 탐험해 보세요.
-          </p>
-        </div>
-      </div>
-
-      <div class="realm-tabs" id="realmTabs">
-        <button type="button" class="realm-tab active" data-realm="living">01 이승 · The Living Realm</button>
-        <button type="button" class="realm-tab" data-realm="crossroads">02 갈래길 · The Misty Crossroads</button>
-        <button type="button" class="realm-tab" data-realm="underworld">03 저승 · The Underworld</button>
-      </div>
-
-      <div class="realm-showcase" id="realmShowcase"></div>
-
-      <div class="customs-strip" id="customsStrip"></div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       SECTION 4: ORIGINAL SOUNDTRACK
-       ====================================================================== -->
-  <section class="film-section" id="music">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">ORIGINAL SOUNDTRACK</div>
-          <h2 class="section-title">강림의 두 선율과 6곡의 뮤지컬 넘버</h2>
-          <p class="section-desc">
-            이별의 그리움에서 연대의 확신으로 나아가는 두 메인 선율이 극의 감정선을 이끌고, 개성 넘치는 조연 4곡이 리듬을 채웁니다.
-          </p>
-        </div>
-        <a href="deck.html#s09" class="btn btn-outline">발표 9장 음악 구성 보기 →</a>
-      </div>
-
-      <div class="ost-layout">
-        <div class="ost-featured-box" id="ostLeadBox"></div>
-        <div class="ost-char-tracks" id="ostCharTracks"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       SECTION 5: BEHIND THE CRAFT (waltdisneyanimation.com Filmmaking Archive)
-       ====================================================================== -->
-  <section class="film-section soft" id="craft">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">BEHIND THE CRAFT</div>
-          <h2 class="section-title">제작 노트 — 신화 원형 · 조선 고증 · IP 확장</h2>
-          <p class="section-desc">
-            퍼블릭 도메인 제주 무속신화가 어떻게 문화적 진정성과 글로벌 IP 전략을 갖춘 장편 애니메이션으로 완성되었는지 확인하세요.
-          </p>
-        </div>
-      </div>
-
-      <div class="craft-tabs" id="craftTabs">
-        <button type="button" class="craft-tab active" data-craft="origin">원형과 각색 · 9개 판본 비교</button>
-        <button type="button" class="craft-tab" data-craft="history">조선 실물 사료 고증 (4종)</button>
-        <button type="button" class="craft-tab" data-craft="ip">IP 권리화 & 프랜차이즈 로드맵</button>
-      </div>
-
-      <div class="craft-panel active" id="craft-origin"></div>
-      <div class="craft-panel" id="craft-history"></div>
-      <div class="craft-panel" id="craft-ip"></div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong style="color:#ffffff;">강림: 저승으로 가는 길 (GANGRIM: Beyond This World)</strong><br />
-        한양대학교 문화콘텐츠학과 「신화와 콘텐츠 IP 개발」 8조 · 교육용 공모 제안(WDAS-RFP-2026-K01)
-      </div>
-      <div class="footer-links">
-        <a href="deck.html">발표 자료 (20장 HTML)</a>
-        <a href="character.html?id=gangrim">강림 2D↔3D 바이블</a>
-        <button type="button" class="pc-switch-btn" data-open-pc-bridge>PC에서 이어서 보기</button>
-      </div>
+      <span>강림: 저승으로 가는 길</span>
     </div>
   </footer>
 
-  <!-- Mobile Bottom Quick Dock -->
-  <nav class="mobile-dock" aria-label="모바일 빠른 이동">
-    <a href="#top" class="dock-item active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
-      <span>홈</span>
-    </a>
-    <a href="deck.html" class="dock-item dock-deck">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-      <span>발표 20장</span>
-    </a>
-    <a href="#characters" class="dock-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
-      <span>등장인물</span>
-    </a>
-    <button type="button" class="dock-item" data-open-pc-bridge>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-      <span>PC로 보기</span>
-    </button>
-  </nav>
-
+  <script src="js/ppt-slides.js"></script>
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/index.js"></script>
 </body>
 </html>
