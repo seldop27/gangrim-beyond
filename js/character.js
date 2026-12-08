@@ -167,7 +167,9 @@
       });
     });
 
-    selectStage(char.stages[2]);
+    const initStageId = params.get("stage");
+    const startStage = (initStageId && char.stages.find((s) => s.id === initStageId)) || char.stages[2];
+    selectStage(startStage);
   } else {
     renderProfile(char, char.relations);
     loadImages(char.defaultImg2d, char.defaultImg3d, char.name);

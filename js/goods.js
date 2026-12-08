@@ -22,6 +22,24 @@
       ctaHref: "character.html?id=sapsal"
     },
     {
+      id: "pet-retail",
+      num: "02",
+      category: "mascot",
+      badge: "펫 리테일",
+      title: "반려견 용품 세트",
+      en: "Sapsaree Pet Retail Collection",
+      img: "assets/goods/pet-retail.webp",
+      orientation: "square",
+      shortDesc: "한국 토종견 삽살개 정체성을 살린 전통 매듭 목줄·리드줄, 삼형제 자수 반다나, 떡 모양 노즈워크 장난감",
+      pillar: "토종견 정체성 기반 일상 펫 리테일 확장 (9장 2절)",
+      target: "실제 반려견 보호자 · 펫 라이프스타일 소비자",
+      channel: "반려견 편집숍 · 디즈니 펫 라이선싱 라인업",
+      narrative: "인간과 교감하는 한국 토종견 삽살개와 부엌 할멈의 떡 모티프",
+      desc: "삽살개가 실제 인간과 교감하는 한국 토종견이라는 점에 착안해, 기존 완구 시장을 넘어 반려견 보호자가 일상적으로 구매하는 펫 리테일 상품군으로 확장했습니다. 전통 매듭 참 목줄·리드줄과 자수 반다나, 백설기·인절미 노즈워크 장난감으로 지속적인 소비 접점을 구축합니다.",
+      ctaLabel: "세 삽살개 바이블 보기",
+      ctaHref: "character.html?id=sapsal"
+    },
+    {
       id: "ricecake-gift",
       num: "03",
       category: "heritage",
@@ -56,24 +74,6 @@
       desc: "작중 사남매의 유대를 상징하는 핵심 매개체 ‘옥 윷’을 청백옥 색감과 납작한 면의 은은한 수묵 산수 문양으로 구현했습니다. 서울 월드 프리미어 및 국립중앙박물관 특별 시사회와 연계한 문화상품 협업으로 진정성을 높이고, 고유 조형에 대한 배타적 권리를 선점합니다.",
       ctaLabel: "인물 관계도에서 사남매 보기",
       ctaHref: "#relations"
-    },
-    {
-      id: "pet-retail",
-      num: "02",
-      category: "mascot",
-      badge: "펫 리테일",
-      title: "반려견 용품 세트",
-      en: "Sapsaree Pet Retail Collection",
-      img: "assets/goods/pet-retail.webp",
-      orientation: "square",
-      shortDesc: "한국 토종견 삽살개 정체성을 살린 전통 매듭 목줄·리드줄, 삼형제 자수 반다나, 떡 모양 노즈워크 장난감",
-      pillar: "토종견 정체성 기반 일상 펫 리테일 확장 (9장 2절)",
-      target: "실제 반려견 보호자 · 펫 라이프스타일 소비자",
-      channel: "반려견 편집숍 · 디즈니 펫 라이선싱 라인업",
-      narrative: "인간과 교감하는 한국 토종견 삽살개와 부엌 할멈의 떡 모티프",
-      desc: "삽살개가 실제 인간과 교감하는 한국 토종견이라는 점에 착안해, 기존 완구 시장을 넘어 반려견 보호자가 일상적으로 구매하는 펫 리테일 상품군으로 확장했습니다. 전통 매듭 참 목줄·리드줄과 자수 반다나, 백설기·인절미 노즈워크 장난감으로 지속적인 소비 접점을 구축합니다.",
-      ctaLabel: "세 삽살개 바이블 보기",
-      ctaHref: "character.html?id=sapsal"
     },
     {
       id: "hanbok-jacket",
@@ -119,11 +119,11 @@
     gridEl.dataset.count = String(items.length);
 
     gridEl.innerHTML = items
-      .map((item) => {
-        const isSplit = isAll && (item.orientation === "square" || item.orientation === "portrait");
+      .map((item, idx) => {
+        const isWide = isAll && idx >= 3;
         const mediaClass = `goods-card-media is-${item.orientation}`;
         return `
-        <article class="goods-card${isSplit ? " is-split" : ""}" data-goods-id="${item.id}" tabindex="0" role="button" aria-label="${item.title} 자세히 보기">
+        <article class="goods-card${isWide ? " is-wide" : ""}" data-goods-id="${item.id}" tabindex="0" role="button" aria-label="${item.title} 자세히 보기">
           <div class="${mediaClass}">
             <img src="${item.img}" alt="${item.title}" />
             <span class="goods-zoom-chip" aria-hidden="true">확대 보기 +</span>
@@ -135,7 +135,6 @@
             </div>
             <h3 class="goods-card-title">${item.title}</h3>
             <p class="goods-card-desc">${item.shortDesc}</p>
-            ${isSplit ? `<div class="goods-card-extra"><span>유통 · 협업</span>${item.channel}</div>` : ""}
             <div class="goods-card-foot">
               <span class="goods-card-target">${item.target}</span>
               <span class="goods-card-arrow" aria-hidden="true">→</span>

@@ -17,6 +17,7 @@
         <a href="#relations">인물 관계도</a>
         <a href="#characters">캐릭터 바이블</a>
         <a href="#goods">소비상품 · MD</a>
+        <a href="#promotion">프로모션</a>
       </nav>
 
       <button type="button" class="pc-btn" data-open-pc-bridge aria-label="PC에서 보기">
@@ -142,7 +143,7 @@
       <div class="goods-header">
         <div class="goods-heading">
           <h2>소비상품 · MD</h2>
-          <p class="goods-hint">제안서 9장 IP 확장 전략 기반 5종 시안 · 카드를 누르면 크게 확대되며 기획 의도가 펼쳐집니다</p>
+          <p class="goods-hint">제안서 9장 IP 확장 전략 기반 기획 시각화용 AI 생성 시안 5종 · 카드를 누르면 크게 확대되며 기획 의도가 펼쳐집니다</p>
         </div>
 
         <div class="goods-filter-bar" id="goodsFilterBar" role="tablist" aria-label="MD 카테고리 필터">
@@ -153,6 +154,30 @@
       </div>
 
       <div class="goods-grid" id="goodsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 구획 6: 프로모션 · 선행사례 분석 (제안서 9장 · 코코 · 모아나 · 엔칸토 분석 + 한국 로컬 런칭 4단계) -->
+  <section class="promo-section" id="promotion">
+    <div class="container">
+      <div class="promo-header">
+        <div class="promo-heading">
+          <h2>프로모션 · 선행사례 분석</h2>
+          <p class="promo-hint">제안서 9장 · 각주 22 기반 — 디즈니 문화원형 선행사례(모아나 · 코코 · 엔칸토) 분석과 &lt;강림&gt; 한국 로컬 런칭 전략</p>
+        </div>
+      </div>
+
+      <div class="promo-subhead">
+        <span class="promo-sub-badge">PART 01</span>
+        <h3>디즈니 문화원형 선행사례 분석</h3>
+      </div>
+      <div class="promo-cases-grid" id="promoCasesGrid"></div>
+
+      <div class="promo-subhead promo-subhead-roadmap">
+        <span class="promo-sub-badge">PART 02</span>
+        <h3>&lt;강림&gt; 한국 로컬 런칭 · 단계별 프로모션</h3>
+      </div>
+      <div class="promo-roadmap-grid" id="promoRoadmapGrid"></div>
     </div>
   </section>
 
@@ -212,6 +237,7 @@
   <script src="js/common.js"></script>
   <script src="js/relations.js"></script>
   <script src="js/goods.js"></script>
+  <script src="js/promotion.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>

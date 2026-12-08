@@ -158,8 +158,9 @@
     const hasText = Boolean(el && el.textContent && el.textContent.trim().length > 0);
     const isImg = Boolean(el && el.tagName === "IMG");
 
-    // 1장(표지): 우측 장식(0·fade) → 대제목(1·ltr) → 장르 태그 7개(2·ltr) → 하단 메타 4개(3·ltr)
+    // 1장(표지): 우측 장식(0·fade) → 대제목(1·ltr) → 장르 태그 7개(2·ltr) → 하단 메타 4개(3·ltr) → 상세 자료 QR(4·fade)
     if (slideNum === 1) {
+      if (el && el.dataset && el.dataset.s1Qr === "1") return { major: 4, sub: 0, dir: "fade" };
       if (top < 120 || (left >= 640 && top < 430)) return { major: 0, sub: 0, dir: "fade" };
       if (top < 460) {
         if (top < 180) return { major: 1, sub: 0, dir: "ltr" };
@@ -177,9 +178,9 @@
         if (left < 870) return { major: 2, sub: 6, dir: "ltr" };
         return { major: 2, sub: 7, dir: "ltr" };
       }
-      if (left < 380) return { major: 3, sub: 0, dir: "ltr" };
-      if (left < 550) return { major: 3, sub: 1, dir: "ltr" };
-      if (left < 880) return { major: 3, sub: 2, dir: "ltr" };
+      if (left < 340) return { major: 3, sub: 0, dir: "ltr" };
+      if (left < 470) return { major: 3, sub: 1, dir: "ltr" };
+      if (left < 770) return { major: 3, sub: 2, dir: "ltr" };
       return { major: 3, sub: 3, dir: "ltr" };
     }
 
@@ -575,14 +576,30 @@
   }
 
   // 안 B 팝업 열기·닫기
+  const detailSheet = detailModal ? detailModal.querySelector(".ppt-detail-sheet") : null;
+
+  function scrollToAnchor(hash) {
+    if (!hash || !hash.startsWith("#")) return;
+    const target = document.querySelector(hash);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      try {
+        history.replaceState(null, "", hash);
+      } catch {}
+    }
+  }
+
   function closeDetailModal() {
     if (!detailModal) return;
     detailModal.classList.remove("open");
+    if (detailSheet) detailSheet.classList.remove("is-wide");
+    document.body.style.overflow = "";
     activeCtaAction = null;
   }
 
   function openDetailModal(item) {
     if (!detailModal) return;
+    if (detailSheet) detailSheet.classList.toggle("is-wide", Boolean(item.wide));
     if (detailTag) detailTag.textContent = item.tag || "";
     if (detailTitle) detailTitle.textContent = item.title || "";
 
@@ -598,17 +615,35 @@
     }
 
     if (detailBody) {
-      const paragraphs = Array.isArray(item.body)
-        ? item.body
-        : item.body
-        ? [item.body]
-        : [];
-      detailBody.innerHTML = "";
-      paragraphs.forEach((txt) => {
-        const p = document.createElement("p");
-        p.textContent = txt;
-        detailBody.appendChild(p);
-      });
+      if (item.html) {
+        detailBody.innerHTML = item.html;
+        const tabBtns = detailBody.querySelectorAll("[data-vtab]");
+        tabBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.vtab;
+            tabBtns.forEach((b) => {
+              const on = b === btn;
+              b.classList.toggle("active", on);
+              b.setAttribute("aria-selected", on ? "true" : "false");
+            });
+            detailBody.querySelectorAll("[data-vpanel]").forEach((p) => {
+              p.hidden = p.dataset.vpanel !== key;
+            });
+          });
+        });
+      } else {
+        const paragraphs = Array.isArray(item.body)
+          ? item.body
+          : item.body
+          ? [item.body]
+          : [];
+        detailBody.innerHTML = "";
+        paragraphs.forEach((txt) => {
+          const p = document.createElement("p");
+          p.textContent = txt;
+          detailBody.appendChild(p);
+        });
+      }
     }
 
     activeCtaAction = null;
@@ -621,7 +656,13 @@
           if (item.ctaSlide) {
             renderSlide(item.ctaSlide - 1, true);
           } else if (item.ctaHref) {
-            window.location.href = item.ctaHref;
+            if (item.ctaHref.startsWith("#")) {
+              scrollToAnchor(item.ctaHref);
+            } else if (item.ctaNewTab) {
+              window.open(item.ctaHref, "_blank", "noopener,noreferrer");
+            } else {
+              window.location.href = item.ctaHref;
+            }
           }
         };
       } else {
@@ -630,6 +671,7 @@
     }
 
     detailModal.classList.add("open");
+    document.body.style.overflow = "hidden";
   }
 
   if (detailClose) detailClose.addEventListener("click", closeDetailModal);
@@ -666,7 +708,7 @@
 
       if (item.hint !== "") {
         const chip = document.createElement("span");
-        chip.className = "ppt-hotspot-chip";
+        chip.className = "ppt-hotspot-chip" + (item.chipPos === "top-right" ? " is-top-right" : "");
         chip.textContent = item.hint || (item.action === "popup" ? "자세히 +" : "이동 ↗");
         btn.appendChild(chip);
       }
@@ -677,8 +719,13 @@
         if (item.action === "slide" && item.targetSlide) {
           renderSlide(item.targetSlide - 1, true);
         } else if (item.action === "link" && item.href) {
-          if (item.newTab) window.open(item.href, "_blank", "noopener");
-          else window.location.href = item.href;
+          if (item.href.startsWith("#")) {
+            scrollToAnchor(item.href);
+          } else if (item.newTab) {
+            window.open(item.href, "_blank", "noopener,noreferrer");
+          } else {
+            window.location.href = item.href;
+          }
         } else {
           openDetailModal(item);
         }
@@ -852,6 +899,13 @@
   if (frameEl && "ResizeObserver" in window) {
     new ResizeObserver(scaleStage).observe(frameEl);
   }
+
+  window.goToPptSlide = (slideNum) => {
+    const n = Number(slideNum);
+    if (Number.isFinite(n) && n >= 1 && n <= slides.length) {
+      renderSlide(n - 1, true);
+    }
+  };
 
   const initFromHash = parseHashSlide();
   const isFrameInitiallyInView = () => {
