@@ -158,9 +158,8 @@
     const hasText = Boolean(el && el.textContent && el.textContent.trim().length > 0);
     const isImg = Boolean(el && el.tagName === "IMG");
 
-    // 1장(표지): 우측 장식(0·fade) → 대제목(1·ltr) → 장르 태그 7개(2·ltr) → 하단 메타 4개(3·ltr) → 상세 자료 QR(4·fade)
+    // 1장(표지): 우측 장식(0·fade) → 대제목(1·ltr) → 장르 태그 7개(2·ltr) → 하단 메타 4개(3·ltr)
     if (slideNum === 1) {
-      if (el && el.dataset && el.dataset.s1Qr === "1") return { major: 4, sub: 0, dir: "fade" };
       if (top < 120 || (left >= 640 && top < 430)) return { major: 0, sub: 0, dir: "fade" };
       if (top < 460) {
         if (top < 180) return { major: 1, sub: 0, dir: "ltr" };
@@ -178,9 +177,9 @@
         if (left < 870) return { major: 2, sub: 6, dir: "ltr" };
         return { major: 2, sub: 7, dir: "ltr" };
       }
-      if (left < 340) return { major: 3, sub: 0, dir: "ltr" };
-      if (left < 470) return { major: 3, sub: 1, dir: "ltr" };
-      if (left < 770) return { major: 3, sub: 2, dir: "ltr" };
+      if (left < 380) return { major: 3, sub: 0, dir: "ltr" };
+      if (left < 550) return { major: 3, sub: 1, dir: "ltr" };
+      if (left < 880) return { major: 3, sub: 2, dir: "ltr" };
       return { major: 3, sub: 3, dir: "ltr" };
     }
 
