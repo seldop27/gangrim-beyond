@@ -16,7 +16,7 @@ window.GANGRIM_DATA = {
       stages: [
         {
           id: "stage1",
-          label: "01 포교 장교",
+          label: "포교 장교",
           subtitle: "질서와 규칙, 곤두선 신경",
           img2d: "assets/characters/gangrim-1-2d.webp",
           img3d: "assets/characters/gangrim-1-3d.webp",
@@ -24,7 +24,7 @@ window.GANGRIM_DATA = {
         },
         {
           id: "stage2",
-          label: "02 저승 여행",
+          label: "저승 여행",
           subtitle: "풀린 머리, 삽살개에게 털어놓는 그리움",
           img2d: "assets/characters/gangrim-2-2d.webp",
           img3d: "assets/characters/gangrim-2-3d.webp",
@@ -32,7 +32,7 @@ window.GANGRIM_DATA = {
         },
         {
           id: "stage3",
-          label: "03 차사 좌정",
+          label: "차사 좌정",
           subtitle: "자신에 찬 표정, 남의 가족까지 지키는 공주",
           img2d: "assets/characters/gangrim-3-2d.webp",
           img3d: "assets/characters/gangrim-3-3d.webp",
@@ -70,7 +70,7 @@ window.GANGRIM_DATA = {
       members: [
         {
           id: "gangsuk",
-          label: "01 부엌 할멈 강숙",
+          label: "부엌 할멈 강숙",
           name: "부엌 할멈 강숙",
           enName: "Gangsuk",
           role: "조왕신 (부엌의 가택신)",
@@ -101,7 +101,7 @@ window.GANGRIM_DATA = {
         },
         {
           id: "gangsik",
-          label: "02 문짝 할아범 강식",
+          label: "문짝 할아범 강식",
           name: "문짝 할아범 강식",
           enName: "Gangsik",
           role: "문전신 (대문의 가택신)",
@@ -145,7 +145,7 @@ window.GANGRIM_DATA = {
       members: [
         {
           id: "seolgi",
-          label: "01 설기",
+          label: "설기",
           name: "설기",
           enName: "Seolgi (Byeonggil)",
           role: "첫째 삽살개",
@@ -172,7 +172,7 @@ window.GANGRIM_DATA = {
         },
         {
           id: "siru",
-          label: "02 시루",
+          label: "시루",
           name: "시루",
           enName: "Siru (Byeonggu)",
           role: "둘째 삽살개",
@@ -199,7 +199,7 @@ window.GANGRIM_DATA = {
         },
         {
           id: "jeolmi",
-          label: "03 절미",
+          label: "절미",
           name: "절미",
           enName: "Jeolmi (Byeonggyeol)",
           role: "셋째 삽살개",

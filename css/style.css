@@ -584,6 +584,7 @@ img {
 /* 안 B: 미세한 금빛 점선 프레임 + 우하단 클릭 힌트 칩 (지시된 요소에만 적용) */
 .ppt-hotspot {
   position: absolute;
+  box-sizing: border-box;
   z-index: 12;
   padding: 0;
   background: transparent;
@@ -604,28 +605,41 @@ img {
 
 .ppt-hotspot-chip {
   position: absolute;
-  right: 10px;
-  bottom: 8px;
+  right: 8px;
+  bottom: 6px;
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   background: rgba(201, 162, 74, 0.16);
   border: 1px solid rgba(201, 162, 74, 0.58);
   color: #7A5915;
   font-family: var(--font);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: -0.2px;
   pointer-events: none;
   transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .ppt-hotspot-chip.is-top-right {
-  top: 8px;
+  top: 6px;
   bottom: auto;
+}
+
+.ppt-hotspot-chip.is-dark-photo {
+  background: rgba(11, 17, 30, 0.86);
+  border-color: rgba(223, 185, 119, 0.8);
+  color: #F7DFB3;
+}
+
+.ppt-hotspot:hover .ppt-hotspot-chip.is-dark-photo,
+.ppt-hotspot:focus-visible .ppt-hotspot-chip.is-dark-photo {
+  background: #DFB977;
+  border-color: #DFB977;
+  color: #0B111E;
 }
 
 .ppt-hotspot:hover .ppt-hotspot-chip,
@@ -2434,7 +2448,7 @@ img {
    SECTION 5: MERCHANDISE / MD SHOWCASE (소비상품 5종 · 3+2 에디토리얼 그리드 + 확대창)
    ========================================================================== */
 .goods-section {
-  background: var(--bg-base);
+  background: var(--bg-elevated);
   padding: 58px 0 80px;
   border-top: 1px solid var(--border);
   scroll-margin-top: var(--header-h);
@@ -2869,7 +2883,7 @@ img {
    SECTION 6: PROMOTION & PRECEDENT CASE ANALYSIS (프로모션 · 선행사례 분석)
    ========================================================================== */
 .promo-section {
-  background: var(--bg-elevated);
+  background: var(--bg-base);
   padding: 60px 0 82px;
   border-top: 1px solid var(--border);
   scroll-margin-top: var(--header-h);

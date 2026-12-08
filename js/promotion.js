@@ -1,5 +1,5 @@
 // <강림: 저승으로 가는 길> 프로모션 · 선행사례 분석 섹션 렌더링
-// - 제안서 9장 2절 및 각주 22 · 참고문헌 기반 (모아나 · 코코 · 엔칸토 선행사례 + <강림> 4단계 로컬 프로모션)
+// - 디즈니 문화원형 선행사례(모아나 · 코코 · 엔칸토) 분석 및 <강림> 적용 포인트
 (() => {
   const PRECEDENT_CASES = [
     {
@@ -73,44 +73,8 @@
     }
   ];
 
-  const PROMO_STEPS = [
-    {
-      step: "STEP 01",
-      phase: "개봉 전 · 사전 화제성",
-      title: "세 삽살개 도심 조형물 · 테마카페 포토존",
-      desc: "설기·시루·절미의 친화적인 마스코트 조형을 주요 도심과 극장가 테마카페에 사전 설치해 관객이 관람 전부터 친근감을 쌓도록 유도합니다.",
-      ctaLabel: "삽살개 MD 시안 보기 →",
-      ctaHref: "#goods"
-    },
-    {
-      step: "STEP 02",
-      phase: "프리미어 · 문화적 진정성",
-      title: "서울 월드 프리미어 · 국립중앙박물관 특별 시사회",
-      desc: "국내 선행 개봉과 함께 실제 조선 유물이 보존된 국립중앙박물관에서 시사회를 열어 본국검·궁중 의례·장례 절차의 고증을 입증하고 옥 윷 문화상품을 연계합니다.",
-      ctaLabel: "옥 윷 시안 보기 →",
-      ctaHref: "#goods"
-    },
-    {
-      step: "STEP 03",
-      phase: "개봉 시즌 · 로컬 브랜드 협업",
-      title: "생활한복 캡슐 컬렉션 · 시즌 한정 전통 다과 세트",
-      desc: "강림의 불꽃무늬 무복을 재해석한 생활한복·아동 코스튬과 부엌 할멈의 흰 떡·삽살개 이름을 담은 전통 다과 패키지로 관객과 방한 관광객 접점을 넓힙니다.",
-      ctaLabel: "로컬 협업 MD 보기 →",
-      ctaHref: "#goods"
-    },
-    {
-      step: "STEP 04",
-      phase: "개봉 후 · 장기 프랜차이즈",
-      title: "싱어롱 특별 상영 · 스핀오프 · 체험 확장",
-      desc: "주요 뮤지컬 넘버 싱어롱 상영으로 재관람 열기를 잇고, 차사 강림 에피소드 시리즈·세 삽살개 키즈 숏폼·테마파크·게임으로 세대를 아우르는 IP로 안착시킵니다.",
-      ctaLabel: "19장 확장 로드맵 보기 →",
-      ctaHref: "#s19"
-    }
-  ];
-
   const casesEl = document.getElementById("promoCasesGrid");
-  const stepsEl = document.getElementById("promoRoadmapGrid");
-  if (!casesEl || !stepsEl) return;
+  if (!casesEl) return;
 
   casesEl.innerHTML = PRECEDENT_CASES.map((c) => {
     const mediaHtml = c.img
@@ -139,7 +103,7 @@
              )
              .join("")}
          </div>`
-      : `<div class="promo-links"><span class="promo-note-only">제안서 9장 · 발표자료 18장 현지 협업 사례 참조</span></div>`;
+      : "";
 
     return `
       <article class="promo-case-card reveal-item" id="promo-${c.id}">
@@ -163,31 +127,4 @@
         </div>
       </article>`;
   }).join("");
-
-  stepsEl.innerHTML = PROMO_STEPS.map(
-    (s, idx) => `
-      <article class="promo-step-card reveal-item" style="--rv-delay:${idx * 55}ms">
-        <div class="promo-step-top">
-          <span class="promo-step-num">${s.step}</span>
-          <span class="promo-step-phase">${s.phase}</span>
-        </div>
-        <h4 class="promo-step-title">${s.title}</h4>
-        <p class="promo-step-desc">${s.desc}</p>
-        <a class="promo-step-link" href="${s.ctaHref}" data-promo-jump="${s.ctaHref}">${s.ctaLabel}</a>
-      </article>`
-  ).join("");
-
-  // 슬라이드 해시(#s19 등) 클릭 시 뷰어 해당 슬라이드로 즉시 전환 + 스크롤
-  stepsEl.querySelectorAll("[data-promo-jump]").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      const href = a.getAttribute("href") || "";
-      const m = href.match(/^#s(\d{1,2})$/i);
-      if (m && typeof window.goToPptSlide === "function") {
-        e.preventDefault();
-        window.goToPptSlide(parseInt(m[1], 10));
-        const slidesSec = document.getElementById("slides");
-        if (slidesSec) slidesSec.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  });
 })();

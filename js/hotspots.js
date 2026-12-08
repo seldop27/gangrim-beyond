@@ -1,8 +1,9 @@
-// 발표 슬라이드(1~20장) 클릭 인터랙션 & HTML 간 연결 레지스트리
-// - 3장: 아홉 판본 서사 단락 비교 → 전체 비교표([표 1] 12단락×9판본) + [부록 1] 안사인 구연본 20단계 팝업
-// - 6·7·9·10·11·17장: 강림 및 주요 캐릭터 클릭 → 해당 캐릭터 바이블(단계·멤버 자동 선택) 이동
+// 발표 슬라이드 클릭 인터랙션 & HTML 간 연결 레지스트리
+// - 3장: 아홉 판본의 서사 단락 비교 → 전체 서사 단락 비교표 팝업
+// - 10장: 강림 → 강림 캐릭터 바이블 이동
+// - 11장: 조연 캐릭터 → 각 캐릭터 바이블 이동
 // - 12장: 인물 관계도 → 인터랙티브 인물 관계도(#relations) 섹션 이동
-// - 18장: 선행사례 사진 → 실제 기사(코코 Variety) / 상세 분석 및 프로모션 섹션(#promotion) · MD(#goods) 연결
+// - 18장: 선행사례 사진(코코) → 실제 기사(Variety) 링크 연결
 (() => {
   const VERSION_NAMES = [
     { name: "박봉춘", rep: false },
@@ -127,8 +128,8 @@
 
     return `
       <div class="vtab-bar" role="tablist" aria-label="비교표 보기 전환">
-        <button type="button" class="vtab-btn active" data-vtab="matrix" aria-selected="true">[표 1] 아홉 판본 비교표 (12단락)</button>
-        <button type="button" class="vtab-btn" data-vtab="appendix" aria-selected="false">[부록 1] 안사인 구연본 상세 (20단락)</button>
+        <button type="button" class="vtab-btn active" data-vtab="matrix" aria-selected="true">아홉 판본 비교표 (12단락)</button>
+        <button type="button" class="vtab-btn" data-vtab="appendix" aria-selected="false">안사인 구연본 상세 (20단락)</button>
       </div>
       <div data-vpanel="matrix">
         <div class="vtable-scroll">
@@ -147,119 +148,23 @@
   }
 
   window.PPT_HOTSPOTS = {
-    // 3장: 아홉 판본 서사 단락 비교 → 전체 서사 단락 비교표 팝업
+    // 3장: 아홉 판본의 서사 단락 비교 → 전체 서사 단락 비교표 팝업
     3: [
       {
         id: "s03-nine-versions",
-        left: 468,
+        left: 469,
         top: 342,
-        width: 772,
-        height: 316,
+        width: 769,
+        height: 314,
         radius: 10,
         hint: "전체 서사 단락 비교표 +",
         chipPos: "top-right",
         ariaLabel: "아홉 판본 전체 서사 단락 비교표 보기",
         action: "popup",
         wide: true,
-        tag: "제안서 2장 · [표 1] & [부록 1]",
+        tag: "아홉 판본 서사 단락 비교",
         title: "<차사본풀이> 아홉 판본 전체 서사 단락 비교표",
         html: buildNineVersionsHtml()
-      }
-    ],
-
-    // 6장: 강림 행 클릭 → 강림 캐릭터 바이블 이동
-    6: [
-      {
-        id: "s06-gangrim",
-        left: 44,
-        top: 454,
-        width: 382,
-        height: 86,
-        radius: 10,
-        hint: "강림 바이블 ↗",
-        ariaLabel: "강림 캐릭터 바이블로 이동",
-        action: "link",
-        href: "character.html?id=gangrim"
-      }
-    ],
-
-    // 7장: 그 길의 동행(삽살개 · 선배 차사 나루) → 캐릭터 바이블 이동
-    7: [
-      {
-        id: "s07-sapsal",
-        left: 822,
-        top: 386,
-        width: 238,
-        height: 246,
-        radius: 10,
-        hint: "바이블 ↗",
-        ariaLabel: "설기·시루·절미 캐릭터 바이블로 이동",
-        action: "link",
-        href: "character.html?id=sapsal"
-      },
-      {
-        id: "s07-naru",
-        left: 1072,
-        top: 268,
-        width: 164,
-        height: 364,
-        radius: 10,
-        hint: "바이블 ↗",
-        ariaLabel: "선배 차사 나루 캐릭터 바이블로 이동",
-        action: "link",
-        href: "character.html?id=naru"
-      }
-    ],
-
-    // 9장: 인물의 노래 4카드 → 각 캐릭터 바이블 이동
-    9: [
-      {
-        id: "s09-gami",
-        left: 657.6,
-        top: 211.2,
-        width: 277.6,
-        height: 201.6,
-        radius: 10,
-        hint: "가미 부인 ↗",
-        ariaLabel: "가미 부인 캐릭터 바이블로 이동",
-        action: "link",
-        href: "character.html?id=gami"
-      },
-      {
-        id: "s09-naru",
-        left: 954.4,
-        top: 211.2,
-        width: 277.6,
-        height: 201.6,
-        radius: 10,
-        hint: "나루 ↗",
-        ariaLabel: "선배 차사 나루 캐릭터 바이블로 이동",
-        action: "link",
-        href: "character.html?id=naru"
-      },
-      {
-        id: "s09-sapsal",
-        left: 657.6,
-        top: 432.0,
-        width: 277.6,
-        height: 201.6,
-        radius: 10,
-        hint: "세 삽살개 ↗",
-        ariaLabel: "세 삽살개 캐릭터 바이블로 이동",
-        action: "link",
-        href: "character.html?id=sapsal"
-      },
-      {
-        id: "s09-raon",
-        left: 954.4,
-        top: 432.0,
-        width: 277.6,
-        height: 201.6,
-        radius: 10,
-        hint: "저승왕 라온 ↗",
-        ariaLabel: "저승왕 라온 캐릭터 바이블로 이동",
-        action: "link",
-        href: "character.html?id=raon"
       }
     ],
 
@@ -269,9 +174,9 @@
         id: "s10-gangrim-profile",
         left: 48.0,
         top: 153.6,
-        width: 360.0,
+        width: 360.01,
         height: 480.0,
-        radius: 12,
+        radius: 13.44,
         hint: "강림 바이블 ↗",
         ariaLabel: "강림 캐릭터 바이블로 이동",
         action: "link",
@@ -279,40 +184,40 @@
       },
       {
         id: "s10-gangrim-stage1",
-        left: 438,
-        top: 148,
-        width: 256,
-        height: 486,
+        left: 446.4,
+        top: 153.6,
+        width: 245.9,
+        height: 480.0,
         radius: 10,
-        hint: "01 바이블 ↗",
+        hint: "바이블 ↗",
         chipPos: "top-right",
-        ariaLabel: "강림 1단계 포교 장교 바이블로 이동",
+        ariaLabel: "강림 포교 장교 단계 바이블로 이동",
         action: "link",
         href: "character.html?id=gangrim&stage=stage1"
       },
       {
         id: "s10-gangrim-stage2",
-        left: 706,
-        top: 148,
-        width: 256,
-        height: 486,
+        left: 711.5,
+        top: 153.6,
+        width: 245.9,
+        height: 480.0,
         radius: 10,
-        hint: "02 바이블 ↗",
+        hint: "바이블 ↗",
         chipPos: "top-right",
-        ariaLabel: "강림 2단계 저승 여행 바이블로 이동",
+        ariaLabel: "강림 저승 여행 단계 바이블로 이동",
         action: "link",
         href: "character.html?id=gangrim&stage=stage2"
       },
       {
         id: "s10-gangrim-stage3",
-        left: 972,
-        top: 148,
-        width: 260,
-        height: 486,
+        left: 976.5,
+        top: 153.6,
+        width: 245.9,
+        height: 480.0,
         radius: 10,
-        hint: "03 바이블 ↗",
+        hint: "바이블 ↗",
         chipPos: "top-right",
-        ariaLabel: "강림 3단계 차사 좌정 바이블로 이동",
+        ariaLabel: "강림 차사 좌정 단계 바이블로 이동",
         action: "link",
         href: "character.html?id=gangrim&stage=stage3"
       }
@@ -324,9 +229,9 @@
         id: "s11-gangsuk",
         left: 48.0,
         top: 153.6,
-        width: 168.7,
+        width: 168.73,
         height: 480.0,
-        radius: 10,
+        radius: 13.44,
         hint: "바이블 ↗",
         ariaLabel: "부엌 할멈 강숙 캐릭터 바이블로 이동",
         action: "link",
@@ -334,11 +239,11 @@
       },
       {
         id: "s11-gangsik",
-        left: 228.2,
+        left: 228.25,
         top: 153.6,
-        width: 168.7,
+        width: 168.73,
         height: 480.0,
-        radius: 10,
+        radius: 13.44,
         hint: "바이블 ↗",
         ariaLabel: "문짝 할아범 강식 캐릭터 바이블로 이동",
         action: "link",
@@ -348,9 +253,9 @@
         id: "s11-sapsal",
         left: 408.5,
         top: 153.6,
-        width: 282.7,
+        width: 282.74,
         height: 480.0,
-        radius: 10,
+        radius: 13.44,
         hint: "세 삽살개 바이블 ↗",
         ariaLabel: "설기·시루·절미 캐릭터 바이블로 이동",
         action: "link",
@@ -358,11 +263,11 @@
       },
       {
         id: "s11-naru",
-        left: 702.7,
+        left: 702.76,
         top: 153.6,
-        width: 168.7,
+        width: 168.73,
         height: 480.0,
-        radius: 10,
+        radius: 13.44,
         hint: "바이블 ↗",
         ariaLabel: "선배 차사 나루 캐릭터 바이블로 이동",
         action: "link",
@@ -370,11 +275,11 @@
       },
       {
         id: "s11-raon",
-        left: 883.0,
+        left: 883.02,
         top: 153.6,
-        width: 168.7,
+        width: 168.73,
         height: 480.0,
-        radius: 10,
+        radius: 13.44,
         hint: "바이블 ↗",
         ariaLabel: "저승왕 라온 캐릭터 바이블로 이동",
         action: "link",
@@ -382,11 +287,11 @@
       },
       {
         id: "s11-gami",
-        left: 1063.2,
+        left: 1063.27,
         top: 153.6,
-        width: 168.7,
+        width: 168.73,
         height: 480.0,
-        radius: 10,
+        radius: 13.44,
         hint: "바이블 ↗",
         ariaLabel: "가미 부인 캐릭터 바이블로 이동",
         action: "link",
@@ -394,14 +299,14 @@
       }
     ],
 
-    // 12장: 인물 관계도 → 인터랙티브 인물 관계도(#relations) 섹션으로 바로 이동
+    // 12장: 인물 관계도 → 인터랙티브 인물 관계도(#relations) 섹션 이동
     12: [
       {
         id: "s12-relations",
-        left: 88,
-        top: 138,
-        width: 1104,
-        height: 508,
+        left: 81.6,
+        top: 129.6,
+        width: 1116.8,
+        height: 519.4,
         radius: 12,
         hint: "인터랙티브 인물 관계도 보기 ↓",
         ariaLabel: "인터랙티브 인물 관계도 섹션으로 이동",
@@ -410,80 +315,21 @@
       }
     ],
 
-    // 17장: 02 미술저작물(강림 3단계 디자인) → 강림 캐릭터 바이블 이동
-    17: [
-      {
-        id: "s17-gangrim-art",
-        left: 450.3,
-        top: 153.6,
-        width: 379.3,
-        height: 392.0,
-        radius: 10,
-        hint: "강림 바이블 ↗",
-        ariaLabel: "강림 캐릭터 바이블로 이동",
-        action: "link",
-        href: "character.html?id=gangrim"
-      }
-    ],
-
-    // 18장: 선행사례 사진 → 실제 기사 연결(코코) / 상세 분석(모아나) + 프로모션/MD 섹션 연결
+    // 18장: 선행사례 사진 중 실제 기사 출처가 있는 <코코> → Variety 기사 새 탭 연결
     18: [
-      {
-        id: "s18-moana",
-        left: 48.0,
-        top: 201.6,
-        width: 276.8,
-        height: 238.0,
-        radius: 8,
-        hint: "선행사례 분석 +",
-        ariaLabel: "모아나 뉴질랜드 프리미어 선행사례 분석 보기",
-        action: "popup",
-        tag: "선행사례 01 · Moana (2016)",
-        title: "모아나 뉴질랜드 현지 프리미어 · 로컬 협업",
-        image: "assets/ppt/s18_58.webp",
-        body: [
-          "2016년 12월 뉴질랜드 오클랜드에서 현지 성우·창작진(제메인 클레멘트, 레이첼 하우스, 테무에라 모리슨 등)이 참여한 레드카펫 프리미어를 개최해 원천 문화권과의 접점을 형성했습니다.",
-          "이후 마오리어(Te Reo Māori) 더빙판 특별 개봉 등 지역 언어·문화권과 긴밀히 협업하며 문화적 존중과 초기 신뢰를 확보했습니다. (사진 출처: Woman's Day NZ, 2016.12)"
-        ],
-        ctaLabel: "프로모션 · 선행사례 섹션 보기 ↓",
-        ctaHref: "#promo-moana"
-      },
       {
         id: "s18-coco",
         left: 339.2,
         top: 201.6,
         width: 276.8,
-        height: 238.0,
-        radius: 8,
+        height: 206.4,
+        radius: 4,
         hint: "Variety 기사 ↗",
+        chipDark: true,
         ariaLabel: "코코 멕시코 선행 개봉 Variety 실제 기사 열기 (새 탭)",
         action: "link",
         newTab: true,
         href: "https://variety.com/2017/film/news/morelia-disney-pixar-coco-opens-mexico-before-us-world-1202594154/"
-      },
-      {
-        id: "s18-local-launch",
-        left: 656,
-        top: 146,
-        width: 580,
-        height: 282,
-        radius: 10,
-        hint: "프로모션 상세 ↓",
-        ariaLabel: "프로모션 및 선행사례 분석 섹션으로 이동",
-        action: "link",
-        href: "#promotion"
-      },
-      {
-        id: "s18-mascot-md",
-        left: 656,
-        top: 444,
-        width: 580,
-        height: 198,
-        radius: 10,
-        hint: "소비상품 · MD ↓",
-        ariaLabel: "소비상품 및 MD 섹션으로 이동",
-        action: "link",
-        href: "#goods"
       }
     ]
   };

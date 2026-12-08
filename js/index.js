@@ -501,18 +501,22 @@
     if (!children.length) return;
 
     const entries = [];
+    const hotspotEls = [];
     const majorSet = new Set();
     const subMap = new Map();
 
     children.forEach((el) => {
-      if (el.classList.contains("ppt-hotspot")) return;
       const left = parseFloat(el.style.left) || 0;
       const top = parseFloat(el.style.top) || 0;
       const width = parseFloat(el.style.width) || 0;
       const height = parseFloat(el.style.height) || 0;
+      if (el.classList.contains("ppt-hotspot")) {
+        hotspotEls.push({ el, left, top, width, height });
+        return;
+      }
       const { major, sub, dir } = resolveSlideHierarchy(slideNum, el, left, top, width, height);
       if (major < 0) return;
-      entries.push({ el, major, sub, dir: dir || "ltr" });
+      entries.push({ el, major, sub, dir: dir || "ltr", left, top, width, height });
       if (major > 0) {
         majorSet.add(major);
         if (!subMap.has(major)) subMap.set(major, new Set());
@@ -550,7 +554,8 @@
 
     let maxDelay = 0;
 
-    entries.forEach(({ el, major, sub, dir }) => {
+    entries.forEach((entry) => {
+      const { el, major, sub, dir } = entry;
       let delay = 0;
       if (major === 0) {
         delay = sub > 0 ? Math.min(180, sub * 110) : 0;
@@ -560,10 +565,35 @@
         const subStep = subStepMap.get(major) || 0;
         delay = majorStart + subIdx * subStep;
       }
+      entry.delay = delay;
       if (delay > maxDelay) maxDelay = delay;
       el.classList.add("p-blk", `dir-${dir}`);
       el.style.setProperty("--blk-delay", `${delay}ms`);
       el.style.setProperty("--blk-dur", `${ANIM_DUR_MS}ms`);
+    });
+
+    // 핫스팟(노란 점선 박스)은 자신이 감싸는 본문 블록이 모두 등장한 직후 부드럽게 페이드인
+    const maxContentDelay = maxDelay;
+    hotspotEls.forEach(({ el, left, top, width, height }) => {
+      let matchedMax = -1;
+      const tol = 8;
+      entries.forEach((entry) => {
+        const cx = entry.left + entry.width * 0.5;
+        const cy = entry.top + entry.height * 0.5;
+        if (
+          cx >= left - tol &&
+          cx <= left + width + tol &&
+          cy >= top - tol &&
+          cy <= top + height + tol
+        ) {
+          if (entry.delay > matchedMax) matchedMax = entry.delay;
+        }
+      });
+      const hotspotDelay = (matchedMax >= 0 ? matchedMax : maxContentDelay) + 220;
+      if (hotspotDelay > maxDelay) maxDelay = hotspotDelay;
+      el.classList.add("p-blk", "dir-fade");
+      el.style.setProperty("--blk-delay", `${hotspotDelay}ms`);
+      el.style.setProperty("--blk-dur", "320ms");
     });
 
     if (deferStart) {
@@ -708,7 +738,10 @@
 
       if (item.hint !== "") {
         const chip = document.createElement("span");
-        chip.className = "ppt-hotspot-chip" + (item.chipPos === "top-right" ? " is-top-right" : "");
+        chip.className =
+          "ppt-hotspot-chip" +
+          (item.chipPos === "top-right" ? " is-top-right" : "") +
+          (item.chipDark ? " is-dark-photo" : "");
         chip.textContent = item.hint || (item.action === "popup" ? "자세히 +" : "이동 ↗");
         btn.appendChild(chip);
       }
