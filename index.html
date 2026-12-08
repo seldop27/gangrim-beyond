@@ -14,7 +14,9 @@
 
       <nav class="nav-links" aria-label="메뉴">
         <a href="#slides">발표 자료</a>
+        <a href="#relations">인물 관계도</a>
         <a href="#characters">캐릭터 바이블</a>
+        <a href="#goods">소비상품 · MD</a>
       </nav>
 
       <button type="button" class="pc-btn" data-open-pc-bridge aria-label="PC에서 보기">
@@ -89,11 +91,68 @@
     </div>
   </section>
 
-  <!-- 구획 3: 캐릭터 바이블 연결 박스 (6개 · 3×2 대칭 — 가택신 부부 · 삽살개 삼형제 통합) -->
+  <!-- 구획 3: 게임 스타일 인터랙티브 인물 관계도 (8인 노드 · 13개 방향성 서사 화살표) -->
+  <section class="rel-map-section" id="relations">
+    <div class="container">
+      <div class="rel-map-header">
+        <div class="rel-map-heading">
+          <h2>인물 관계도</h2>
+          <p class="rel-map-hint">캐릭터나 화살표를 누르면 확대되며 서사적 영향과 변화가 펼쳐집니다</p>
+        </div>
+
+        <div class="rel-map-controls">
+          <div class="rel-filter-bar" id="relFilterBar" role="tablist" aria-label="관계 유형 필터">
+            <button type="button" class="rel-filter-chip active" data-rel-filter="all">전체</button>
+            <button type="button" class="rel-filter-chip" data-rel-filter="bond"><i style="background:#DFB977;"></i>돌봄 · 연대</button>
+            <button type="button" class="rel-filter-chip" data-rel-filter="growth"><i style="background:#5BC0BE;"></i>성장 · 권한</button>
+            <button type="button" class="rel-filter-chip" data-rel-filter="conflict"><i style="background:#E06363;"></i>대립 · 집착</button>
+            <button type="button" class="rel-filter-chip" data-rel-filter="twist"><i style="background:#B88CE8;"></i>진실 · 대비</button>
+          </div>
+          <button type="button" class="rel-reset-btn" id="relResetBtn" hidden>초기화</button>
+        </div>
+      </div>
+
+      <div class="rel-layout">
+        <div class="rel-board-shell">
+          <div class="rel-canvas-scroll">
+            <div class="rel-board" id="relBoard">
+              <svg class="rel-svg" id="relSvg" viewBox="0 0 1120 660" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+              <div class="rel-nodes-layer" id="relNodesLayer"></div>
+            </div>
+          </div>
+          <div class="rel-quick-pick" id="relQuickPick" aria-label="캐릭터 빠른 선택"></div>
+        </div>
+
+        <aside class="rel-inspector" id="relInspector" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 구획 4: 캐릭터 바이블 연결 박스 (6개 · 3×2 대칭 — 가택신 부부 · 삽살개 삼형제 통합) -->
   <section class="cast-section" id="characters">
     <div class="container">
       <h2 class="cast-heading">캐릭터 바이블</h2>
       <div class="cast-grid" id="castGrid"></div>
+    </div>
+  </section>
+
+  <!-- 구획 5: 소비상품(MD) 쇼케이스 (제안서 9장 IP 확장 전략 기반 5종 시안 · 클릭 시 고해상도 확대창) -->
+  <section class="goods-section" id="goods">
+    <div class="container">
+      <div class="goods-header">
+        <div class="goods-heading">
+          <h2>소비상품 · MD</h2>
+          <p class="goods-hint">제안서 9장 IP 확장 전략 기반 5종 시안 · 카드를 누르면 크게 확대되며 기획 의도가 펼쳐집니다</p>
+        </div>
+
+        <div class="goods-filter-bar" id="goodsFilterBar" role="tablist" aria-label="MD 카테고리 필터">
+          <button type="button" class="goods-filter-chip active" data-goods-filter="all" aria-selected="true">전체 (5)</button>
+          <button type="button" class="goods-filter-chip" data-goods-filter="mascot" aria-selected="false">마스코트 · 펫 (2)</button>
+          <button type="button" class="goods-filter-chip" data-goods-filter="heritage" aria-selected="false">로컬 · 전통 협업 (3)</button>
+        </div>
+      </div>
+
+      <div class="goods-grid" id="goodsGrid"></div>
     </div>
   </section>
 
@@ -120,10 +179,39 @@
     </div>
   </div>
 
+  <!-- 소비상품(MD) 고해상도 상세 확대창 -->
+  <div class="modal-backdrop" id="goodsModal" role="dialog" aria-modal="true" aria-labelledby="goodsModalTitle">
+    <div class="goods-modal-sheet">
+      <button type="button" class="pc-modal-close" id="goodsModalClose" aria-label="닫기">&times;</button>
+      <div class="goods-modal-media">
+        <img id="goodsModalImg" src="" alt="" />
+      </div>
+      <div class="goods-modal-panel">
+        <div class="goods-modal-meta">
+          <span class="goods-modal-counter" id="goodsModalCounter">01 / 05</span>
+          <span class="goods-badge" id="goodsModalBadge"></span>
+        </div>
+        <h3 class="goods-modal-title" id="goodsModalTitle"></h3>
+        <div class="goods-modal-en" id="goodsModalEn"></div>
+        <p class="goods-modal-desc" id="goodsModalDesc"></p>
+        <dl class="goods-spec-list" id="goodsModalSpecs"></dl>
+        <div class="goods-modal-actions">
+          <div class="goods-modal-nav">
+            <button type="button" class="goods-nav-btn" id="goodsModalPrev" aria-label="이전 상품">← 이전</button>
+            <button type="button" class="goods-nav-btn" id="goodsModalNext" aria-label="다음 상품">다음 →</button>
+          </div>
+          <a class="goods-cta-btn" id="goodsModalCta" href="#">바이블 보기 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="js/ppt-slides.js"></script>
   <script src="js/hotspots.js"></script>
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/relations.js"></script>
+  <script src="js/goods.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>
